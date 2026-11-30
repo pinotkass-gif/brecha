@@ -1,7 +1,7 @@
 # Vigía cambiario de Brecha: arma el informe a las 9:30 y a las 16:30 (hora de Buenos Aires), lo deja publicado en
 # vigia/datos/ (la pestaña «Vigía» de la app lo lee) y manda el aviso por Telegram.
 # Lo copia acá `npm run publicar` desde vigia/vigia.yml del repositorio de desarrollo.
-# Claves en Settings → Secrets and variables → Actions: ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+# Claves en Settings → Secrets and variables → Actions: ANTHROPIC_API_KEY (o CLAUDE), TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 name: Vigía cambiario
 
 on:
@@ -36,7 +36,7 @@ jobs:
         run: npm install --no-save --no-package-lock --no-audit --no-fund @anthropic-ai/sdk@1.14.0
       - name: Correr el vigía
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE }} # él la cargó como CLAUDE
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MOMENTO: ${{ inputs.momento }}
