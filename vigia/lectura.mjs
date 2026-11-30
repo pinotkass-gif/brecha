@@ -112,7 +112,7 @@ export async function leerMercado(informe, { client = new Anthropic(), busquedas
     r = await client.beta.messages.create({
       model: MODELO, max_tokens: 16000, betas: [FALLBACK_BETA], fallbacks: 'default',
       output_config: { effort: 'medium' }, system: SISTEMA, messages,
-      tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: busquedas, user_location: { type: 'approximate', country: 'AR', timezone: 'America/Argentina/Buenos_Aires' } }],
+      tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: busquedas, user_location: { type: 'approximate', country: 'AR', timezone: 'America/Argentina/Buenos_Aires' } }],
     });
     uso.entrada += r.usage?.input_tokens ?? 0;
     uso.salida += r.usage?.output_tokens ?? 0;
