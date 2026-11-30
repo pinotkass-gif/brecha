@@ -40,7 +40,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MOMENTO: ${{ inputs.momento }}
-        run: node vigia/correr.mjs ${MOMENTO:+--momento "$MOMENTO"}
+          VER_NOTAS: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }} # a mano: muestra las notas en el registro
+        run: node vigia/correr.mjs ${MOMENTO:+--momento "$MOMENTO"} ${VER_NOTAS:+--ver-notas}
       - name: Guardar el informe en la página
         run: |
           git config user.name "vigia-brecha"

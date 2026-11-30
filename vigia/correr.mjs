@@ -45,6 +45,8 @@ if (reusar) {
     informe.fuentes = r.fuentes;
     informe.lecturaDe = informe.generado;
     encontrados = r.lectura.agenda;
+    if (r.diag?.length) console.log(`Búsqueda: ${r.diag.join(' | ')}`);
+    if (args.includes('--ver-notas')) console.log(String(r.notas ?? '').slice(0, 3000));
     console.log(`Lectura: ${r.uso.busquedas} búsquedas, ${r.uso.entrada} tokens de entrada, ${r.uso.salida} de salida.`);
   } catch (e) {
     informe.lectura = null;

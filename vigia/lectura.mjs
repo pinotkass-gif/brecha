@@ -107,6 +107,7 @@ export async function leerMercado(informe, { client = new Anthropic(), busquedas
   const messages = [{ role: 'user', content: `${contexto(informe)}\n\nBuscá las noticias de hoy y de los últimos días sobre el dólar en Argentina y lo que el mercado espera. Tomá notas ordenadas: HECHOS, QUÉ ESPERA EL MERCADO (con números, quién y URL), AGENDA (fecha exacta y URL) y RIESGOS. Poné la URL de cada dato.` }];
   let r;
   const uso = { entrada: 0, salida: 0, busquedas: 0 };
+  const diag = []; // qué devolvió cada vuelta (para el registro de la corrida)
   for (let i = 0; i < 4; i++) {
     r = await client.beta.messages.create({
       model: MODELO, max_tokens: 16000, betas: [FALLBACK_BETA], fallbacks: 'default',
@@ -116,6 +117,7 @@ export async function leerMercado(informe, { client = new Anthropic(), busquedas
     uso.entrada += r.usage?.input_tokens ?? 0;
     uso.salida += r.usage?.output_tokens ?? 0;
     uso.busquedas += r.usage?.server_tool_use?.web_search_requests ?? 0;
+    diag.push(`${i + 1}:${r.stop_reason} [${(r.content ?? []).map((b) => b.type + (b.content?.error_code ? `!${b.content.error_code}` : '')).join(',')}]`);
     if (r.stop_reason !== 'pause_turn') break;
     messages.push({ role: 'assistant', content: r.content }); // el servidor sigue donde quedó
   }
@@ -139,5 +141,5 @@ export async function leerMercado(informe, { client = new Anthropic(), busquedas
   try { crudo = JSON.parse(textoDe(s.content)); } catch { throw new Error('La lectura no vino en el formato esperado.'); }
   const lectura = validarLectura(crudo);
   if (!lectura) throw new Error('La lectura vino vacía.');
-  return { lectura: { ...lectura, modelo: s.model ?? MODELO }, fuentes: fuentes.slice(0, 15), uso };
+  return { lectura: { ...lectura, modelo: s.model ?? MODELO }, fuentes: fuentes.slice(0, 15), uso, diag, notas };
 }
