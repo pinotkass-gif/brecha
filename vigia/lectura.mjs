@@ -104,7 +104,7 @@ export function contexto(informe) {
  */
 export async function leerMercado(informe, { client = new Anthropic(), busquedas = BUSQUEDAS } = {}) {
   // Paso 1: buscar y tomar notas
-  const messages = [{ role: 'user', content: `${contexto(informe)}\n\nBuscá las noticias de hoy y de los últimos días sobre el dólar en Argentina y lo que el mercado espera. Tomá notas ordenadas: HECHOS, QUÉ ESPERA EL MERCADO (con números, quién y URL), AGENDA (fecha exacta y URL) y RIESGOS. Poné la URL de cada dato.` }];
+  const messages = [{ role: 'user', content: `${contexto(informe)}\n\nBuscá las noticias de hoy y de los últimos días sobre el dólar en Argentina y lo que el mercado espera. Tomá notas ordenadas: HECHOS, QUÉ ESPERA EL MERCADO (con números, quién y URL), AGENDA (fecha exacta y URL) y RIESGOS. Poné la URL de cada dato.\n\nTenés hasta ${busquedas} búsquedas: usalas bien (por ejemplo: dólar hoy y por qué se movió; futuros A3 y REM; agenda de la semana: INDEC, licitaciones, vencimientos). Si la herramienta avisa que llegaste al límite, NO es un error: escribí las notas con todo lo que ya encontraste en las búsquedas anteriores, que eso sí vale como fuente.` }];
   let r;
   const uso = { entrada: 0, salida: 0, busquedas: 0 };
   const diag = []; // qué devolvió cada vuelta (para el registro de la corrida)
