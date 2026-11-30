@@ -55,7 +55,7 @@ if (reusar) {
   }
 } else {
   informe.lectura = null;
-  informe.lecturaError = process.env.ANTHROPIC_API_KEY ? 'desactivada en esta corrida' : 'falta cargar la clave de Claude en GitHub';
+  informe.lecturaError = process.env.ANTHROPIC_API_KEY ? 'desactivada en esta corrida' : 'pedile a Claude «reporte diario» en el chat';
 }
 informe.agenda = armarAgenda(hoy, { feriados: datos.feriados, encontrados });
 
