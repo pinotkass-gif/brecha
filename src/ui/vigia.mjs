@@ -31,6 +31,7 @@ export function htmlVigia(inf, { ahora = new Date(), historial = [] } = {}) {
   const l = inf.lectura;
   const lectura = l ? `<section class="vig-bloque" data-testid="vig-lectura">
       <h3>Qué pasa y qué espera el mercado</h3>
+      ${inf.lecturaDe && inf.lecturaDe !== inf.generado ? `<p class="hint" data-testid="vig-lectura-de">Noticias leídas a la mañana (${esc(CUANDO.format(new Date(inf.lecturaDe)))}): se leen una vez por día. Los dólares y los semáforos sí son de ahora.</p>` : ''}
       <p>${esc(l.resumen)}</p>
       ${lista(l.queMovio).length ? `<p class="vig-sub">Lo que pasó</p><ul>${lista(l.queMovio).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       ${lista(l.esperaMercado).length ? `<p class="vig-sub">Lo que espera el mercado</p><ul data-testid="vig-espera">${lista(l.esperaMercado).map((e) => `<li>${esc(e.que)}${e.quien ? ` <span class="unit">(${esc(e.quien)})</span>` : ''}${e.fuente ? ` · ${link(e.fuente, 'fuente')}` : ''}</li>`).join('')}</ul>` : ''}

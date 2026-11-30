@@ -24,7 +24,10 @@ export function mensaje(inf) {
   l.push('');
   for (const s of inf.semaforos ?? []) l.push(`${NIVEL[s.nivel] ?? '⚪'} ${s.titulo}: ${s.texto}`);
   const lec = inf.lectura;
-  if (lec) {
+  if (lec && inf.lecturaDe && inf.lecturaDe !== inf.generado) {
+    l.push('');
+    l.push(`📰 Noticias: las de la mañana (se leen una vez por día). Sesgo según las fuentes: ${SESGO[lec.sesgo?.direccion] ?? 'no hay consenso'}.`);
+  } else if (lec) {
     l.push('');
     l.push(`📰 ${lec.resumen}`);
     if (lec.esperaMercado?.length) {

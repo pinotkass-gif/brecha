@@ -5,7 +5,9 @@
 // hacia dónde va el dólar: informa lo que dicen las fuentes, separa hechos de expectativas y cita de dónde sale.
 import Anthropic from '@anthropic-ai/sdk';
 
-export const MODELO = 'claude-opus-5-5';
+// Sonnet y no Opus: con Opus cada lectura costaba casi USD 1 (30/11/2026). Para resumir diarios alcanza.
+export const MODELO = 'claude-sonnet-5-5';
+export const BUSQUEDAS = 4;
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 
 const SISTEMA = `Sos el vigía del mercado cambiario argentino de Markz. Él compra dólar oficial en el banco (con un cupo diario) y lo vende como dólar cripto/USDT en P2P, así que le importa la brecha entre el oficial y el cripto, y también el blue.
@@ -100,7 +102,7 @@ export function contexto(informe) {
  * @param {object} informe de armarInforme
  * @param {{client?: Anthropic, busquedas?: number}} o
  */
-export async function leerMercado(informe, { client = new Anthropic(), busquedas = 8 } = {}) {
+export async function leerMercado(informe, { client = new Anthropic(), busquedas = BUSQUEDAS } = {}) {
   // Paso 1: buscar y tomar notas
   const messages = [{ role: 'user', content: `${contexto(informe)}\n\nBuscá las noticias de hoy y de los últimos días sobre el dólar en Argentina y lo que el mercado espera. Tomá notas ordenadas: HECHOS, QUÉ ESPERA EL MERCADO (con números, quién y URL), AGENDA (fecha exacta y URL) y RIESGOS. Poné la URL de cada dato.` }];
   let r;

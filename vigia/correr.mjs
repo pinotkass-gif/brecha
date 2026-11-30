@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Vigía: una corrida completa. La lanza la tarea automática de GitHub (9:30 y 16:30) o a mano:
-//   node vigia/correr.mjs --momento manana|tarde [--sin-claude] [--sin-telegram] [--salida vigia/datos]
+//   node vigia/correr.mjs --momento manana|tarde [--sin-claude] [--leer-igual] [--sin-telegram] [--salida vigia/datos]
+// A la tarde reusa la lectura de noticias de la mañana (--leer-igual la fuerza).
 // Claves (nunca en el código): ANTHROPIC_API_KEY (lectura de noticias; si falta, el informe sale sin lectura),
 // TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID (aviso; si faltan, no se manda).
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -23,13 +24,26 @@ console.log(`Vigía ${hoy} (${momento})`);
 const datos = await bajarDatos(hoy);
 const informe = armarInforme(datos, { ahora, momento });
 
+// Las noticias se leen una sola vez por día (a la mañana), para que no cueste el doble. A la tarde se reusa la
+// lectura de la mañana del mismo día; si no hay (falló o es el primer informe), se lee igual.
+let previo = null;
+try { previo = JSON.parse(readFileSync(join(salida, 'ultimo.json'), 'utf8')); } catch { previo = null; }
+const reusar = momento === 'tarde' && !args.includes('--leer-igual') && previo?.dia === hoy && previo?.lectura ? previo : null;
+
 let encontrados = [];
-if (process.env.ANTHROPIC_API_KEY && !args.includes('--sin-claude')) {
+if (reusar) {
+  informe.lectura = reusar.lectura;
+  informe.fuentes = reusar.fuentes ?? [];
+  informe.lecturaDe = reusar.lecturaDe ?? reusar.generado;
+  encontrados = reusar.lectura.agenda ?? [];
+  console.log('Lectura: la de la mañana (no se vuelve a leer).');
+} else if (process.env.ANTHROPIC_API_KEY && !args.includes('--sin-claude')) {
   try {
     const { leerMercado } = await import('./lectura.mjs');
-    const r = await leerMercado(informe, { busquedas: momento === 'tarde' ? 6 : 8 });
+    const r = await leerMercado(informe);
     informe.lectura = r.lectura;
     informe.fuentes = r.fuentes;
+    informe.lecturaDe = informe.generado;
     encontrados = r.lectura.agenda;
     console.log(`Lectura: ${r.uso.busquedas} búsquedas, ${r.uso.entrada} tokens de entrada, ${r.uso.salida} de salida.`);
   } catch (e) {
