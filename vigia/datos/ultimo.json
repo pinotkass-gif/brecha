@@ -1,82 +1,82 @@
 {
  "version": 1,
- "generado": "2026-11-30T17:53:22.017Z",
+ "generado": "2026-11-30T20:59:01.427Z",
  "dia": "2026-11-30",
  "momento": "tarde",
  "dolares": {
   "oficial": {
    "compra": 1580,
    "venta": 1630,
-   "fecha": "2026-11-30T14:00:00.000Z"
+   "fecha": "2026-11-30T17:00:00.000Z"
   },
   "blue": {
    "compra": 1660,
    "venta": 1680,
-   "fecha": "2026-11-30T17:01:00.000Z"
+   "fecha": "2026-11-30T20:01:00.000Z"
   },
   "bolsa": {
-   "compra": 1655.3,
-   "venta": 1657,
-   "fecha": "2026-11-30T17:01:00.000Z"
+   "compra": 1652.3,
+   "venta": 1668.4,
+   "fecha": "2026-11-30T20:01:00.000Z"
   },
   "contadoconliqui": {
-   "compra": 1752.4,
-   "venta": 1753,
-   "fecha": "2026-11-30T17:01:00.000Z"
+   "compra": 1749.3,
+   "venta": 1752.6,
+   "fecha": "2026-11-30T20:01:00.000Z"
   },
   "mayorista": {
-   "compra": 1598,
-   "venta": 1607,
-   "fecha": "2026-11-30T13:36:00.000Z"
+   "compra": 1601,
+   "venta": 1610,
+   "fecha": "2026-11-30T16:13:00.000Z"
   },
   "cripto": {
-   "compra": 1746.45,
-   "venta": 1750.07,
-   "fecha": "2026-11-30T17:01:00.000Z"
+   "compra": 1732.88,
+   "venta": 1744.65,
+   "fecha": "2026-11-30T20:01:00.000Z"
   },
   "tarjeta": {
    "compra": 2054,
    "venta": 2119,
-   "fecha": "2026-11-30T14:00:00.000Z"
+   "fecha": "2026-11-30T17:00:00.000Z"
   }
  },
  "p2p": {
   "mejor": {
    "id": "bybitp2p",
    "nombre": "Bybit P2P",
-   "precio": 1740.5
+   "precio": 1738
   },
   "top": [
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1740.5
-   },
-   {
-    "id": "binancep2p",
-    "nombre": "Binance P2P",
-    "precio": 1736.45
+    "precio": 1738
    },
    {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1735
-   },
-   {
-    "id": "bingxp2p",
-    "nombre": "BingX P2P",
-    "precio": 1735
+    "precio": 1734.48
    },
    {
     "id": "bitgetp2p",
     "nombre": "Bitget P2P",
-    "precio": 1734.75
+    "precio": 1732.15
+   },
+   {
+    "id": "binancep2p",
+    "nombre": "Binance P2P",
+    "precio": 1730.43
+   },
+   {
+    "id": "kucoinp2p",
+    "nombre": "KuCoin P2P",
+    "precio": 1730.18
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1736.45
+   "precio": 1730.43
   }
  },
  "brechas": [
@@ -92,58 +92,58 @@
   {
    "id": "mep",
    "nombre": "MEP",
-   "precio": 1657,
-   "pct": 1.66,
+   "precio": 1668.4,
+   "pct": 2.36,
    "pctSemana": 8.94,
-   "cambio": -7.28,
+   "cambio": -6.58,
    "nota": "venta del MEP contra venta del oficial"
   },
   {
    "id": "ccl",
    "nombre": "CCL",
-   "precio": 1753,
-   "pct": 7.55,
+   "precio": 1752.6,
+   "pct": 7.52,
    "pctSemana": 12.89,
-   "cambio": -5.34,
+   "cambio": -5.37,
    "nota": "venta del CCL contra venta del oficial"
   },
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1746.45,
-   "pct": 7.14,
+   "precio": 1732.88,
+   "pct": 6.31,
    "pctSemana": 9.85,
-   "cambio": -2.71,
+   "cambio": -3.54,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
  "bcra": {
   "reservas": {
-   "valor": 48748,
-   "fecha": "2026-11-25",
-   "cambioSemana": -619
+   "valor": 48733,
+   "fecha": "2026-11-26",
+   "cambioSemana": -634
   },
   "mayorista": {
-   "valor": 1600.88,
-   "fecha": "2026-11-27"
+   "valor": 1608.47,
+   "fecha": "2026-11-30"
   },
   "banda": {
    "piso": 698.44,
    "techo": 1989.12,
    "fecha": "2026-11-30",
-   "distanciaTechoPct": 24.25
+   "distanciaTechoPct": 23.67
   },
   "compras": {
    "semana": 0,
-   "dias": 1,
+   "dias": 2,
    "ultima": {
-    "fecha": "2026-11-24",
+    "fecha": "2026-11-25",
     "valor": 0
    }
   },
   "plazoFijo30": {
-   "tna": 21.29,
-   "fecha": "2026-11-26"
+   "tna": 20.97,
+   "fecha": "2026-11-27"
   }
  },
  "riesgo": {
@@ -170,7 +170,7 @@
    "id": "ccl",
    "titulo": "Brecha CCL",
    "nivel": "amarillo",
-   "texto": "El CCL está +7,55 % arriba del oficial (hace una semana +12,89 %).",
+   "texto": "El CCL está +7,52 % arriba del oficial (hace una semana +12,89 %).",
    "regla": "Brecha CCL (dólar para sacar afuera): menos de 3 % tranquilo, desde 8 % presión."
   },
   {
@@ -184,21 +184,21 @@
    "id": "banda",
    "titulo": "Banda cambiaria",
    "nivel": "verde",
-   "texto": "El mayorista ($ 1.600,88) está 24,25 % debajo del techo de la banda ($ 1.989,12).",
+   "texto": "El mayorista ($ 1.608,47) está 23,67 % debajo del techo de la banda ($ 1.989,12).",
    "regla": "Distancia del mayorista al techo de la banda: más de 15 % tranquilo, menos de 5 % presión (el BCRA tendría que vender)."
   },
   {
    "id": "reservas",
    "titulo": "Reservas del BCRA",
    "nivel": "amarillo",
-   "texto": "USD 48,7 mil millones; en la semana bajaron USD 619 millones; el BCRA no compró dólares en el mercado.",
+   "texto": "USD 48,7 mil millones; en la semana bajaron USD 634 millones; el BCRA no compró dólares en el mercado.",
    "regla": "Reservas en la semana: si caen más de USD 500 millones, atención; más de 1.500, presión."
   },
   {
    "id": "tasa",
    "titulo": "Tasa contra inflación",
    "nivel": "amarillo",
-   "texto": "Plazo fijo a 30 días: 21,29 % anual (1,77 % por mes); inflación de octubre: 2,2 %. Tasa real -0,43 % por mes.",
+   "texto": "Plazo fijo a 30 días: 20,97 % anual (1,75 % por mes); inflación de octubre: 2,2 %. Tasa real -0,45 % por mes.",
    "regla": "Tasa real: plazo fijo a 30 días por mes menos la inflación del último mes. Negativa = el peso no rinde y empuja a comprar dólares."
   }
  ],
@@ -210,9 +210,9 @@
  },
  "vuelta": {
   "oficial": 1630,
-  "mejorVenta": 1740.5,
+  "mejorVenta": 1738,
   "donde": "Bybit P2P",
-  "pctBruto": 6.78
+  "pctBruto": 6.63
  },
  "errores": [],
  "lectura": null,
