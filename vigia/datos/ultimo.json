@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generado": "2026-11-30T21:04:39.950Z",
+ "generado": "2026-11-30T21:13:18.048Z",
  "dia": "2026-11-30",
- "momento": "tarde",
+ "momento": "manana",
  "dolares": {
   "oficial": {
    "compra": 1580,
@@ -44,13 +44,13 @@
   "mejor": {
    "id": "bybitp2p",
    "nombre": "Bybit P2P",
-   "precio": 1740.1
+   "precio": 1740
   },
   "top": [
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1740.1
+    "precio": 1740
    },
    {
     "id": "okexp2p",
@@ -63,20 +63,20 @@
     "precio": 1732.15
    },
    {
-    "id": "binancep2p",
-    "nombre": "Binance P2P",
-    "precio": 1730.41
-   },
-   {
     "id": "kucoinp2p",
     "nombre": "KuCoin P2P",
     "precio": 1730.18
+   },
+   {
+    "id": "binancep2p",
+    "nombre": "Binance P2P",
+    "precio": 1730
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1730.41
+   "precio": 1730
   }
  },
  "brechas": [
@@ -210,77 +210,33 @@
  },
  "vuelta": {
   "oficial": 1630,
-  "mejorVenta": 1740.1,
+  "mejorVenta": 1740,
   "donde": "Bybit P2P",
   "pctBruto": 6.75
  },
  "errores": [],
  "lectura": {
-  "resumen": "El dólar oficial cerró noviembre en $1.630, igual que su máximo nominal, y el mayorista terminó en $1.610, con una suba de casi 5% en el mes. Las fuentes lo explican por una mayor demanda de cobertura. El BCRA compró US$112 millones, su mayor compra desde mayo, y el margen oficial→cripto quedó entre 6,3% y 6,9% según la fuente.",
+  "resumen": "Con los datos que pasaste, el oficial vende a $1.630 y el cripto compra a $1.733,19, una brecha de 6,33 %. No hay noticias, futuros ni REM verificados hoy porque la búsqueda web falló, así que no hay explicación de causas con fuente.",
   "queMovio": [
-   "Oficial BNA: $1.630 venta / $1.580 compra, $5 más que el viernes, igualando su máximo nominal (Canal26, 30/11)",
-   "Mayorista: cerró en $1.610 y subió cerca de 5% en noviembre; la semana pasada ya había subido $25. Lo explican por 'mayor demanda de cobertura' (Ámbito, Canal26, Salta News, 30/11). El Cronista dio $1.621,80, sin indicar la hora",
-   "Blue: las fuentes no coinciden. Ámbito y Salta News lo dan en $1.680; El Cronista y Canal26, en $1.695. Según Canal26 subió $130 (+8,31%) en noviembre (30/11)",
-   "MEP: entre $1.649,88 (Ámbito) y $1.656,65 (Canal26); DolarAPI marca $1.668,4 (30/11)",
-   "CCL: $1.749,02, con brecha de 8,6% contra el oficial (Ámbito, 30/11)",
-   "Cripto: $1.742,05 según Ámbito (unos 6,9% sobre el oficial); con DolarAPI ($1.733,19) la brecha es 6,33% (30/11)",
-   "BCRA: compró US$112 millones, la mayor compra desde mayo, y lleva casi US$10.000 millones en 2026 (Canal26, Salta News, 30/11)",
-   "Riesgo país: las fuentes no coinciden. Salta News marca 960 pb, Canal26 dice que volvió a acercarse a los 1.000 y Ámbito habla de un leve retroceso (30/11)"
+   "Dólar oficial venta $1.630, mayorista $1.610, blue $1.680, MEP $1.668,4, CCL $1.752,6 y cripto compra $1.733,19 (DolarAPI, 2026-11-30)",
+   "Brechas contra el oficial: blue 3,07 %, MEP 2,36 %, CCL 7,52 % y oficial→cripto 6,33 % (cálculo sobre datos de DolarAPI)",
+   "Riesgo país en 960 puntos el 2026-11-27, contra 1.035 una semana antes, es decir 75 puntos menos (dato provisto, sin URL)",
+   "Banda cambiaria: techo $1.989,12; el mayorista de $1.610 está unos $379 por debajo, cerca de 19 % (dato provisto). El valor 1608,47 no está claro si es el piso o una referencia, conviene chequearlo",
+   "Reservas del BCRA en USD 48.733 millones el 2026-11-26, con una caída de USD 634 millones en la semana (dato provisto, sin URL)"
   ],
-  "esperaMercado": [
-   {
-    "que": "Dólar mayorista: promedio de $1.590 en diciembre (y de $1.558 en noviembre). La encuesta es de fines de octubre y el mayorista de hoy ya la superó",
-    "quien": "REM del BCRA (45 analistas, encuesta del 28 al 30/10, publicada el 5/11)",
-    "fuente": "https://www.bcra.gob.ar/publicaciones/relevamiento-de-expectativas-de-mercado-rem-octubre-de-2026/"
-   },
-   {
-    "que": "Futuro del mayorista a fin de diciembre en $1.632 (venía de $1.597,5 el ~5/11 y $1.599 el ~10/11). Es el último dato encontrado; no hay precio de hoy",
-    "quien": "Mercado de futuros A3 (~24/11)",
-    "fuente": "https://www.iprofesional.com/finanzas/469922-el-dolar-anoto-un-nuevo-record-y-la-city-anticipa-que-puede-pasar-rumbo-a-fin-de-ano"
-   },
-   {
-    "que": "Mayorista en $1.625,3 a fin de diciembre",
-    "quien": "Consenso de FocusEconomics (informe de noviembre)",
-    "fuente": "https://www.iprofesional.com/economia/468377-cuanto-valdra-el-dolar-en-diciembre-segun-mas-de-40-consultoras-y-bancos"
-   },
-   {
-    "que": "Mayorista en $1.850 a fin de diciembre (la proyección más alta)",
-    "quien": "Pantheon Macroeconomics (~10/11)",
-    "fuente": "https://www.rosario3.com/ecos365/noticias/el-dolar-puede-pegar-un-salto-antes-de-fin-de-ano-que-proyectan-los-bancos-20261110-0005.html"
-   },
-   {
-    "que": "Mayorista en $1.680 a fin de 2026",
-    "quien": "Pablo Repetto, de Aurum (~5/11)",
-    "fuente": "https://www.iprofesional.com/economia/468377-cuanto-valdra-el-dolar-en-diciembre-segun-mas-de-40-consultoras-y-bancos"
-   },
-   {
-    "que": "Inflación de 1,7% en noviembre y alrededor de 30,4% en 2026",
-    "quien": "REM del BCRA, según iProfesional",
-    "fuente": "https://www.iprofesional.com/finanzas/468485-el-bcra-revelo-que-esperan-45-economistas-para-el-dolar-en-argentina"
-   }
-  ],
-  "agenda": [
-   {
-    "fecha": "2026-12-01",
-    "evento": "Río Negro licita Letras por $50.000 millones (unos US$30,8 millones)",
-    "porque": "Es deuda provincial chica, no del Tesoro nacional; impacto menor",
-    "fuente": "https://www.rionegro.com.ar/politica/rio-negro-vuelve-al-mercado-y-coloca-letras-por-50-000-millones-por-vencimiento-en-diciembre-4819417/"
-   }
-  ],
+  "esperaMercado": [],
+  "agenda": [],
   "riesgos": [
-   "Vencimientos en dólares del 9 de enero (fecha según Repetto, de Aurum): el Tesoro tiene que comprar muchos dólares, y con este riesgo país duda que consiga otro REPO, o lo pagaría caro (iProfesional)",
-   "Riesgo país cerca de los 1.000 pb y volátil (Canal26)",
-   "La demanda de cobertura empuja al mayorista hacia arriba (Salta News)",
-   "Se amplía la brecha con los dólares financieros: el CCL está a 8,6% del oficial (Salta News, Ámbito)",
-   "Privatizaciones demoradas, ingresos esperados por US$1.500 millones y un año electoral por delante (Canal26)",
-   "Dólar 'atrasado': subió 9,1% en 2026 contra una inflación de alrededor de 28% (iProfesional)"
+   "Las reservas del BCRA bajaron USD 634 millones en la semana (dato provisto; no hay fuente que lo interprete)",
+   "El riesgo país bajó 75 puntos en la semana, lo que va en sentido contrario al punto anterior",
+   "Sin datos de futuros, REM, consultoras ni agenda: no se pudieron verificar otros riesgos"
   ],
   "sesgo": {
-   "direccion": "sube",
-   "porque": "Las fuentes esperan un mayorista más alto a fin de diciembre, aunque con distinta intensidad: el futuro A3 de ~24/11 lo da en $1.632, FocusEconomics en $1.625,3, Aurum en $1.680 y Pantheon en $1.850. El REM esperaba $1.590, pero esa encuesta es de octubre y el mayorista ya la superó."
+   "direccion": "sin_consenso",
+   "porque": "No se encontraron futuros de A3, REM ni proyecciones de consultoras, así que no hay datos de qué espera el mercado."
   },
-  "paraTuVuelta": "Hoy el margen oficial→cripto está entre 6,3% y 6,9% según la fuente, con el oficial en su máximo nominal y el mercado esperando un mayorista algo más alto a fin de año. Ojo con la volatilidad del riesgo país y con que no hay fechas oficiales confirmadas (INDEC, BCRA, feriados) para las próximas semanas; esto es sólo lo que dicen las fuentes, no un consejo.",
-  "modelo": "claude-opus-5-5"
+  "paraTuVuelta": "Con la brecha oficial→cripto en 6,33 % hoy, el margen existe, pero no pude verificar cambios de reglas, cupos, feriados ni expectativas de precio, así que conviene chequearlos antes de operar.",
+  "modelo": "claude-sonnet-5-5"
  },
  "fuentes": [
   {
@@ -296,14 +252,6 @@
    "url": "https://www.vocescriticas.com/noticias/2026/11/30/228486-dolar-hoy-a-cuanto-cotiza-el-oficial-y-los-distintos-tipos-de-cambio-este-lunes-30-de-noviembre"
   },
   {
-   "titulo": "Dólar hoy y dólar blue, EN VIVO: a cuánto cotiza el oficial y cuál es el precio del paralelo este lunes 30 de noviembre - LA NACION",
-   "url": "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid30112026/"
-  },
-  {
-   "titulo": "Dólar blue hoy: a cuánto cotiza el lunes 30 de noviembre - LA NACION",
-   "url": "https://www.lanacion.com.ar/economia/dolar/dolar-blue-hoy-a-cuanto-cotiza-el-lunes-30-de-noviembre-nid30112026/"
-  },
-  {
    "titulo": "En vivo: así cotiza el dólar hoy, lunes 30 de noviembre, en Argentina",
    "url": "https://www.ellitoral.com/economia/dolaroficial-banconacion-dolarmep-blue-cotizacion-precio-compra-venta_0_kSzn6XdJmu.html"
   },
@@ -316,42 +264,44 @@
    "url": "https://veredicta.com.ar/valores/dolar-oficial"
   },
   {
-   "titulo": "2026 F%C3%B3rmula 2 Argentina",
-   "url": "https://en.wikipedia.org/wiki/2026_F%C3%B3rmula_2_Argentina"
+   "titulo": "Dólar hoy: a cuánto cotiza este lunes 30 de noviembre",
+   "url": "https://ambito.com/finanzas/dolar-hoy-cuanto-cotiza-este-lunes-30-noviembre-n6350620"
   },
   {
    "titulo": "Dólar hoy: el mayorista llegó a $1.610 este 30 de noviembre · Salta News",
    "url": "https://www.saltanews.com.ar/dolar-hoy-mayorista-1610-bcra-mayor-compra-mayo-noviembre-2026"
   },
   {
-   "titulo": "Dólar blue hoy: a cuánto cotiza este lunes 30 de noviembre con el MEP y el CCL - El Cronista",
-   "url": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-lunes-30-de-noviembre-con-el-mep-y-el-ccl/"
+   "titulo": "2026 F%C3%B3rmula 2 Argentina",
+   "url": "https://en.wikipedia.org/wiki/2026_F%C3%B3rmula_2_Argentina"
   },
   {
-   "titulo": "Dólar hoy: a cuánto cotiza este lunes 30 de noviembre",
-   "url": "https://www.ambito.com/finanzas/dolar-hoy-cuanto-cotiza-este-lunes-30-noviembre-n6350620"
+   "titulo": "Precio más alto del dólar en diciembre 2026 según 15 bancos y consultoras",
+   "url": "https://www.iprofesional.com/finanzas/468590-precio-mas-alto-del-dolar-en-diciembre-2026-segun-15-bancos-y-consultoras"
   },
   {
-   "titulo": "Dólar hoy lunes 30 de noviembre: a cuánto cerró la cotización del blue y el oficial - El Periódico - San Francisco",
-   "url": "https://el-periodico.com.ar/region/quiniela/dolar-hoy-lunes-30-de-noviembre--a-cuanto-cerro-la-cotizacion-del-blue-y-el-oficial_a6b0dd61e048165690dd19d58"
+   "titulo": "El precio más alto que puede alcanzar el dólar en diciembre 2026 según expertos",
+   "url": "https://www.iprofesional.com/finanzas/457726-el-precio-mas-alto-que-puede-alcanzar-el-dolar-en-diciembre-2026-segun-expertos"
   },
   {
-   "titulo": "Dólar hoy: a cuánto cerró este lunes 30 de noviembre",
-   "url": "https://www.ambito.com/finanzas/dolar-hoy-cuanto-cerro-este-lunes-30-noviembre-n6350904"
+   "titulo": "DÓLAR 2026: a qué precio lo están negociando inversores tras medida del BCRA",
+   "url": "https://www.iprofesional.com/finanzas/444213-dolar-2026-a-que-precio-estan-negociando-inversores-tras-medida-banco-central-argentina"
   },
   {
-   "titulo": "El dólar oficial cerró noviembre en $1.630 y el riesgo país volvió a subir tras una rueda volátil",
-   "url": "https://canal26.com/economia/2026/11/30/el-dolar-oficial-cerro-noviembre-en-1630-y-el-riesgo-pais-volvio-a-subir-tras-una-rueda-volatil"
+   "titulo": "El dólar puede pegar un salto antes de fin de año: ¿qué proyectan los bancos?",
+   "url": "https://www.rosario3.com/ecos365/noticias/el-dolar-puede-pegar-un-salto-antes-de-fin-de-ano-que-proyectan-los-bancos-20261110-0005.html"
+  },
+  {
+   "titulo": "El dólar pierde contra la inflación y esto espera el mercado para el resto del año",
+   "url": "https://www.iprofesional.com/finanzas/459913-dolar-pierde-contra-inflacion-esto-espera-mercado-para-resto-2026"
+  },
+  {
+   "titulo": "Cotización Dólar Futuro",
+   "url": "https://www.ambito.com/contenidos/dolar-futuro.html"
   }
  ],
+ "lecturaDe": "2026-11-30T21:13:18.048Z",
  "agenda": [
-  {
-   "fecha": "2026-12-01",
-   "evento": "Río Negro licita Letras por $50.000 millones (unos US$30,8 millones)",
-   "porque": "Es deuda provincial chica, no del Tesoro nacional; impacto menor",
-   "tipo": "noticias",
-   "fuente": "https://www.rionegro.com.ar/politica/rio-negro-vuelve-al-mercado-y-coloca-letras-por-50-000-millones-por-vencimiento-en-diciembre-4819417/"
-  },
   {
    "fecha": "2026-12-07",
    "evento": "Feriado: Puente turístico no laborable",
