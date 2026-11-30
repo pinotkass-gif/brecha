@@ -1,0 +1,55 @@
+# Vigía cambiario de Brecha: arma el informe a las 9:30 y a las 16:30 (hora de Buenos Aires), lo deja publicado en
+# vigia/datos/ (la pestaña «Vigía» de la app lo lee) y manda el aviso por Telegram.
+# Lo copia acá `npm run publicar` desde vigia/vigia.yml del repositorio de desarrollo.
+# Claves en Settings → Secrets and variables → Actions: ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+name: Vigía cambiario
+
+on:
+  schedule:
+    - cron: '20 12 * * *' # 9:20 en Buenos Aires (GitHub suele demorar unos minutos)
+    - cron: '20 19 * * *' # 16:20 en Buenos Aires
+  workflow_dispatch:
+    inputs:
+      momento:
+        description: 'manana o tarde'
+        required: false
+        default: 'manana'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar la librería de Claude
+        working-directory: vigia
+        run: npm install --no-save --no-package-lock --no-audit --no-fund @anthropic-ai/sdk@1.14.0
+      - name: Correr el vigía
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MOMENTO: ${{ inputs.momento }}
+        run: node vigia/correr.mjs ${MOMENTO:+--momento "$MOMENTO"}
+      - name: Guardar el informe en la página
+        run: |
+          git config user.name "vigia-brecha"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vigia/datos
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Vigía: informe $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then exit 0; fi
+            sleep 10
+          done
+          exit 1

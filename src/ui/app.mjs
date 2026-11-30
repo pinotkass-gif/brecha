@@ -26,6 +26,7 @@ import { crearOpcionesUsdt } from './opciones-usdt.mjs';
 import { crearBancos } from './bancos.mjs';
 import { crearInicio } from './inicio.mjs';
 import { crearOperaciones } from './operaciones.mjs';
+import { crearVigia } from './vigia.mjs';
 import { interpretarOperacion } from '../chat/operaciones.mjs';
 import { ajustarConAprendido } from '../operaciones/modelo.mjs';
 import { conversionComprando, conversionVendiendo, prepararPrecios, opcionesLado, nombreExchange, esP2P } from '../exchanges/arbitraje.mjs';
@@ -51,6 +52,7 @@ let opcionesUsdt = null;
 let bancos = null;
 let inicio = null;
 let operaciones = null;
+let vigia = null;
 /** La operativa que muestra la calculadora (para «Anotar como hecha»), o null. */
 let ultimaOperativa = null;
 const KEY_TEMA = 'brecha.tema.v1';
@@ -67,7 +69,7 @@ const rangoNivel = (n) => NIVELES_USO.indexOf(n);
 const PLATAFORMA = document.documentElement.dataset.plataforma === 'celular' ? 'celular' : 'web';
 const KEY_SECCION = 'brecha.seccion.v1';
 // Orden pedido el 13/11/2026: primero las cotizaciones (dólar y los 5 USDT que más pagan), después la operación, después preguntar
-const SECCIONES = ['sec-inicio', 'sec-cotizaciones', 'sec-simulacion', 'sec-operaciones', 'sec-preguntar', 'oportunidades', 'historial'];
+const SECCIONES = ['sec-inicio', 'sec-cotizaciones', 'sec-vigia', 'sec-simulacion', 'sec-operaciones', 'sec-preguntar', 'oportunidades', 'historial'];
 /** Calculadora con lo justo para la operativa del propietario (pesos → billete → USDT → pesos; 12/11/2026) o completa. */
 const KEY_OPERATIVA = 'brecha.operativa.v1';
 const COSTOS_OPERATIVA = ['com-compra', 'com-venta', 'otros', 'impuesto', 'iva', 'transf', 'slippage'];
@@ -1710,6 +1712,7 @@ function mostrarSeccion(id) {
   if (cambio) window.scrollTo(0, 0);
   if (s === 'sec-inicio') inicio?.mostrar(); else inicio?.ocultar();
   if (s === 'sec-cotizaciones' && $('#calidad-cot').open) renderCalidad();
+  if (s === 'sec-vigia' && cambio) vigia?.cargar(); // trae el último informe
   actualizarBarra();
 }
 /** Última pestaña de trabajo (para «Saltar»). */
@@ -1756,7 +1759,10 @@ function bindPestanas() {
   }
   // La primera vez, la presentación; después, la última pestaña de trabajo
   // En el celular siempre abre en Calcular, con «Hoy» arriba (pedido 14/11/2026); en la compu, donde quedó
-  aplicarVista(vista, { inicial: storage.get(KEY_INICIO_VISTO) ? (PLATAFORMA === 'celular' ? 'sec-simulacion' : ultimaSeccion()) : 'sec-inicio' });
+  // El link del aviso de Telegram termina en #vigia: abre directo en el vigía
+  const pideVigia = location.hash === '#vigia';
+  aplicarVista(vista, { inicial: pideVigia ? 'sec-vigia' : storage.get(KEY_INICIO_VISTO) ? (PLATAFORMA === 'celular' ? 'sec-simulacion' : ultimaSeccion()) : 'sec-inicio' });
+  if (pideVigia && !porPestanas()) $('#sec-vigia').scrollIntoView();
 }
 /** Publicada (https): un service worker guarda la app para abrirla sin internet. En la compu local no se usa. */
 function registrarSinConexion() {
@@ -1958,6 +1964,9 @@ function init() {
     getSimulaciones: () => historial.registros(), evolucion: evolucionSimple,
   });
   analisis.enlazar($('#resultado'), 'simple', datosAnalisisSimple);
+  // Vigía: el informe lo arma la tarea automática (vigia/correr.mjs); se trae al abrir y al entrar a la pestaña
+  vigia = crearVigia({ root: $('#vigia') });
+  vigia.cargar();
   operaciones = crearOperaciones({
     root: $('#operaciones'), storage, avisar,
     deCalculadora: () => (ultimaOperativa ? Object.fromEntries(Object.entries(ultimaOperativa).map(([k, v]) => [k, typeof v === 'string' ? v : formatNumberAR(v, { decimals: k === 'pesos' ? 2 : 4, minDecimals: 0 })])) : null),
