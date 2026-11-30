@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-11-30T21:15:20.043Z",
+ "generado": "2026-11-30T21:16:50.174Z",
  "dia": "2026-11-30",
  "momento": "manana",
  "dolares": {
@@ -58,19 +58,19 @@
     "precio": 1733.91
    },
    {
-    "id": "bitgetp2p",
-    "nombre": "Bitget P2P",
-    "precio": 1732.15
+    "id": "binancep2p",
+    "nombre": "Binance P2P",
+    "precio": 1730
    },
    {
     "id": "kucoinp2p",
     "nombre": "KuCoin P2P",
-    "precio": 1730.18
+    "precio": 1729.92
    },
    {
-    "id": "binancep2p",
-    "nombre": "Binance P2P",
-    "precio": 1730
+    "id": "bitgetp2p",
+    "nombre": "Bitget P2P",
+    "precio": 1729.85
    }
   ],
   "binance": {
@@ -216,32 +216,28 @@
  },
  "errores": [],
  "lectura": {
-  "resumen": "Hoy no pude armar el informe con fuentes: la búsqueda web falló, así que no hay hechos de prensa, expectativas ni agenda confirmada. Lo único disponible son los datos que vos pasaste: oficial a $1630, cripto a $1733,19 (brecha 6,33 %) y riesgo país en 960, 75 puntos menos que hace una semana.",
+  "resumen": "Hoy no pude traer fuentes web, así que no hay noticias ni expectativas del mercado. Con los datos de DolarAPI, el oficial vende a $1630, el blue a $1680 y el cripto compra a $1733,19, con una brecha oficial→cripto de 6,33 %.",
   "queMovio": [
-   "Riesgo país en 960 el 2026-11-27, contra 1035 una semana antes, 75 puntos menos (dato aportado por el usuario, sin URL de fuente).",
-   "Reservas del BCRA en USD 48.733 millones al 2026-11-26, con -634 millones en la semana (dato aportado por el usuario, sin URL de fuente).",
-   "Dólar hoy según DolarAPI: oficial venta 1630, blue 1680, MEP 1668,4, CCL 1752,6, cripto compra 1733,19, mayorista 1610. Brechas contra el oficial: blue 3,07 %, MEP 2,36 %, CCL 7,52 %, cripto 6,33 % (DolarAPI, datos aportados por el usuario).",
-   "Banda cambiaria: techo 1989,12 y mayorista 1608,47. El mayorista de DolarAPI (1610) queda apenas por encima de ese valor de la banda; conviene chequear de dónde sale cada número (datos aportados por el usuario)."
+   "Dólar oficial venta $1630, blue venta $1680, MEP $1668,4, CCL $1752,6, cripto compra $1733,19 y mayorista $1610 al 2026-11-30 (DolarAPI)",
+   "Brechas contra el oficial: blue 3,07 %, MEP 2,36 %, CCL 7,52 %, oficial→cripto 6,33 % (DolarAPI)",
+   "Riesgo país en 960 puntos el 2026-11-27, contra 1035 una semana antes: bajó 75 puntos (dato del mensaje, sin URL)",
+   "Banda cambiaria: techo en $1989,12 y mayorista en $1608,47 (dato del mensaje, sin URL)",
+   "Reservas del BCRA en USD 48.733 millones al 2026-11-26, con una caída de USD 634 millones en la semana (dato del mensaje, sin URL)"
   ],
   "esperaMercado": [],
   "agenda": [],
-  "riesgos": [],
+  "riesgos": [
+   "La brecha del cripto contra el oficial es de 6,33 %: es la que más afecta tu operatoria y conviene vigilarla.",
+   "Las reservas cayeron USD 634 millones en la semana, aunque el riesgo país bajó."
+  ],
   "sesgo": {
    "direccion": "sin_consenso",
-   "porque": "No hay fuentes sobre futuros, REM ni consultoras, así que no se puede decir hacia dónde espera el mercado que vaya el dólar."
+   "porque": "No se encontraron fuentes sobre futuros, REM ni consultoras, así que no hay datos para saber hacia dónde espera el mercado que vaya el dólar."
   },
-  "paraTuVuelta": "Con los números de hoy, la brecha oficial→cripto es de 6,33 %, pero sin fuentes no puedo decir nada sobre cambios de reglas, feriados ni hacia dónde va el precio; conviene volver a consultar cuando se pueda buscar de nuevo.",
+  "paraTuVuelta": "Con 6,33 % de brecha entre el oficial y el cripto hay margen hoy, pero no pude verificar reglas, feriados ni fechas clave de las próximas semanas, así que conviene revisarlos aparte.",
   "modelo": "claude-sonnet-5-5"
  },
  "fuentes": [
-  {
-   "titulo": "Precio del dólar 2026 oficial en Argentina hoy: A cuánto está el dólar 2026 oficial en TIEMPO REAL",
-   "url": "https://www.bloomberglinea.com/quote/USDARS:CUR/"
-  },
-  {
-   "titulo": "Dólar blue, dólar hoy: a cuánto cotizan el lunes 30 de noviembre de 2026",
-   "url": "https://www.pagina12.com.ar/2026/11/30/dolar-blue-dolar-hoy-a-cuanto-cotizan-el-lunes-30-de-noviembre-de-2026/"
-  },
   {
    "titulo": "Dólar hoy: a cuánto cotiza el oficial y los distintos tipos de cambio este lunes 30 de noviembre",
    "url": "https://www.vocescriticas.com/noticias/2026/11/30/228486-dolar-hoy-a-cuanto-cotiza-el-oficial-y-los-distintos-tipos-de-cambio-este-lunes-30-de-noviembre"
@@ -251,51 +247,59 @@
    "url": "https://www.ellitoral.com/economia/dolaroficial-banconacion-dolarmep-blue-cotizacion-precio-compra-venta_0_kSzn6XdJmu.html"
   },
   {
-   "titulo": "Últimas noticias de Cotización del Dólar Hoy, Precio del Dólar el 30 de noviembre - LA NACION",
-   "url": "https://www.lanacion.com.ar/dolar-hoy/"
+   "titulo": "Dólar blue, dólar hoy: a cuánto cotizan el lunes 30 de noviembre de 2026",
+   "url": "https://www.pagina12.com.ar/2026/11/30/dolar-blue-dolar-hoy-a-cuanto-cotizan-el-lunes-30-de-noviembre-de-2026/"
   },
   {
-   "titulo": "Dólar oficial Banco Nación hoy: $ 1.625 (noviembre 2026)",
-   "url": "https://veredicta.com.ar/valores/dolar-oficial"
+   "titulo": "Dólar hoy, dólar blue hoy: a cuánto cerró este lunes 30 de noviembre - Noticias - Cadena 3 Argentina",
+   "url": "https://www.cadena3.com/noticia/politica-y-economia/dolar-hoy-dolar-blue-hoy-a-cuanto-cerro-este-lunes-30-de-noviembre_617987"
   },
   {
-   "titulo": "Dólar hoy: a cuánto cotiza este lunes 30 de noviembre",
-   "url": "https://ambito.com/finanzas/dolar-hoy-cuanto-cotiza-este-lunes-30-noviembre-n6350620"
+   "titulo": "El riesgo país retrocede y se ubica cerca de los 900 puntos: a cuánto cotiza el dólar hoy",
+   "url": "https://www.losandes.com.ar/economia/el-riesgo-pais-retrocede-y-se-ubica-cerca-los-900-puntos-cuanto-cotiza-el-dolar-hoy-n6016078"
   },
   {
-   "titulo": "Dólar hoy: el mayorista llegó a $1.610 este 30 de noviembre · Salta News",
-   "url": "https://www.saltanews.com.ar/dolar-hoy-mayorista-1610-bcra-mayor-compra-mayo-noviembre-2026"
+   "titulo": "Dólar BLUE HOY: a cuánto cotiza el 30 noviembre 2026",
+   "url": "https://www.infocampo.com.ar/dolar-blue-hoy-a-cuanto-cotiza-el-30-noviembre-2026/"
   },
   {
-   "titulo": "2026 F%C3%B3rmula 2 Argentina",
-   "url": "https://en.wikipedia.org/wiki/2026_F%C3%B3rmula_2_Argentina"
+   "titulo": "Dólar hoy y dólar blue, EN VIVO: a cuánto cotiza el oficial y cuál es el precio del paralelo este lunes 30 de noviembre - LA NACION",
+   "url": "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid30112026/"
   },
   {
-   "titulo": "Dólar blue hoy: a cuánto cotiza el lunes 30 de noviembre - LA NACION",
-   "url": "https://www.lanacion.com.ar/economia/dolar/dolar-blue-hoy-a-cuanto-cotiza-el-lunes-30-de-noviembre-nid30112026/"
+   "titulo": "Economía y Dólar hoy: a cuánto cotizan el oficial y el blue - Crónica - Firme junto al pueblo",
+   "url": "https://www.cronica.com.ar/politica/dolar-hoy-a-cuanto-cotizan-el-oficial-y-el-blue-7134/"
   },
   {
-   "titulo": "Precio más alto del dólar en diciembre 2026 según 15 bancos y consultoras",
-   "url": "https://www.iprofesional.com/finanzas/468590-precio-mas-alto-del-dolar-en-diciembre-2026-segun-15-bancos-y-consultoras"
-  },
-  {
-   "titulo": "El precio más alto que puede alcanzar el dólar en diciembre 2026 según expertos",
-   "url": "https://www.iprofesional.com/finanzas/457726-el-precio-mas-alto-que-puede-alcanzar-el-dolar-en-diciembre-2026-segun-expertos"
+   "titulo": "Dólar hoy y dólar blue hoy: a cuánto abren el lunes 30 de noviembre con el oficial a $1.625 y el paralelo a $1.695",
+   "url": "https://cholilaonline.ar/2026/11/dolar-hoy-dolar-blue-hoy-abren-lunes-30-noviembre.html"
   },
   {
    "titulo": "DÓLAR 2026: a qué precio lo están negociando inversores tras medida del BCRA",
    "url": "https://www.iprofesional.com/finanzas/444213-dolar-2026-a-que-precio-estan-negociando-inversores-tras-medida-banco-central-argentina"
   },
   {
-   "titulo": "El dólar puede pegar un salto antes de fin de año: ¿qué proyectan los bancos?",
-   "url": "https://www.rosario3.com/ecos365/noticias/el-dolar-puede-pegar-un-salto-antes-de-fin-de-ano-que-proyectan-los-bancos-20261110-0005.html"
+   "titulo": "Qué puede pasar con el dólar en noviembre 2026, según consultoras y bancos privados",
+   "url": "https://www.eldestapeweb.com/economia/puede-pasar-dolar-noviembre-2026-consultoras-bancos-privados-2026119151520"
   },
   {
-   "titulo": "El dólar pierde contra la inflación y esto espera el mercado para el resto del año",
-   "url": "https://www.iprofesional.com/finanzas/459913-dolar-pierde-contra-inflacion-esto-espera-mercado-para-resto-2026"
+   "titulo": "REM del BCRA: mercado argentino anticipa crecimiento económico de menos de 1% en 2026",
+   "url": "https://www.bloomberglinea.com/latinoamerica/argentina/rem-del-bcra-mercado-argentino-anticipa-crecimiento-economico-de-menos-de-1-en-2026/"
+  },
+  {
+   "titulo": "En plena suba del riesgo país, el BCRA reveló el precio del dólar que prevén 45 analistas",
+   "url": "https://www.iprofesional.com/finanzas/468485-el-bcra-revelo-que-esperan-45-economistas-para-el-dolar-en-argentina"
+  },
+  {
+   "titulo": "El REM anticipa una fuerte caída de la actividad y recorta la proyección de crecimiento para 2026 - El Cronista",
+   "url": "https://www.cronista.com/economia-politica/rem-a-cuanto-llegara-el-dolar-y-cual-sera-la-inflacion-para-fin-de-ano/"
+  },
+  {
+   "titulo": "Dólar o tasa en pesos: qué conviene para cerrar 2026 según las nuevas proyecciones del BCRA",
+   "url": "https://www.ambito.com/finanzas/dolar-o-tasa-pesos-que-conviene-cerrar-2026-segun-las-nuevas-proyecciones-del-bcra-n6342485"
   }
  ],
- "lecturaDe": "2026-11-30T21:15:20.043Z",
+ "lecturaDe": "2026-11-30T21:16:50.174Z",
  "agenda": [
   {
    "fecha": "2026-12-07",
