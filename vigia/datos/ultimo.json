@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-11-30T21:13:18.048Z",
+ "generado": "2026-11-30T21:15:20.043Z",
  "dia": "2026-11-30",
  "momento": "manana",
  "dolares": {
@@ -216,26 +216,21 @@
  },
  "errores": [],
  "lectura": {
-  "resumen": "Con los datos que pasaste, el oficial vende a $1.630 y el cripto compra a $1.733,19, una brecha de 6,33 %. No hay noticias, futuros ni REM verificados hoy porque la búsqueda web falló, así que no hay explicación de causas con fuente.",
+  "resumen": "Hoy no pude armar el informe con fuentes: la búsqueda web falló, así que no hay hechos de prensa, expectativas ni agenda confirmada. Lo único disponible son los datos que vos pasaste: oficial a $1630, cripto a $1733,19 (brecha 6,33 %) y riesgo país en 960, 75 puntos menos que hace una semana.",
   "queMovio": [
-   "Dólar oficial venta $1.630, mayorista $1.610, blue $1.680, MEP $1.668,4, CCL $1.752,6 y cripto compra $1.733,19 (DolarAPI, 2026-11-30)",
-   "Brechas contra el oficial: blue 3,07 %, MEP 2,36 %, CCL 7,52 % y oficial→cripto 6,33 % (cálculo sobre datos de DolarAPI)",
-   "Riesgo país en 960 puntos el 2026-11-27, contra 1.035 una semana antes, es decir 75 puntos menos (dato provisto, sin URL)",
-   "Banda cambiaria: techo $1.989,12; el mayorista de $1.610 está unos $379 por debajo, cerca de 19 % (dato provisto). El valor 1608,47 no está claro si es el piso o una referencia, conviene chequearlo",
-   "Reservas del BCRA en USD 48.733 millones el 2026-11-26, con una caída de USD 634 millones en la semana (dato provisto, sin URL)"
+   "Riesgo país en 960 el 2026-11-27, contra 1035 una semana antes, 75 puntos menos (dato aportado por el usuario, sin URL de fuente).",
+   "Reservas del BCRA en USD 48.733 millones al 2026-11-26, con -634 millones en la semana (dato aportado por el usuario, sin URL de fuente).",
+   "Dólar hoy según DolarAPI: oficial venta 1630, blue 1680, MEP 1668,4, CCL 1752,6, cripto compra 1733,19, mayorista 1610. Brechas contra el oficial: blue 3,07 %, MEP 2,36 %, CCL 7,52 %, cripto 6,33 % (DolarAPI, datos aportados por el usuario).",
+   "Banda cambiaria: techo 1989,12 y mayorista 1608,47. El mayorista de DolarAPI (1610) queda apenas por encima de ese valor de la banda; conviene chequear de dónde sale cada número (datos aportados por el usuario)."
   ],
   "esperaMercado": [],
   "agenda": [],
-  "riesgos": [
-   "Las reservas del BCRA bajaron USD 634 millones en la semana (dato provisto; no hay fuente que lo interprete)",
-   "El riesgo país bajó 75 puntos en la semana, lo que va en sentido contrario al punto anterior",
-   "Sin datos de futuros, REM, consultoras ni agenda: no se pudieron verificar otros riesgos"
-  ],
+  "riesgos": [],
   "sesgo": {
    "direccion": "sin_consenso",
-   "porque": "No se encontraron futuros de A3, REM ni proyecciones de consultoras, así que no hay datos de qué espera el mercado."
+   "porque": "No hay fuentes sobre futuros, REM ni consultoras, así que no se puede decir hacia dónde espera el mercado que vaya el dólar."
   },
-  "paraTuVuelta": "Con la brecha oficial→cripto en 6,33 % hoy, el margen existe, pero no pude verificar cambios de reglas, cupos, feriados ni expectativas de precio, así que conviene chequearlos antes de operar.",
+  "paraTuVuelta": "Con los números de hoy, la brecha oficial→cripto es de 6,33 %, pero sin fuentes no puedo decir nada sobre cambios de reglas, feriados ni hacia dónde va el precio; conviene volver a consultar cuando se pueda buscar de nuevo.",
   "modelo": "claude-sonnet-5-5"
  },
  "fuentes": [
@@ -276,6 +271,10 @@
    "url": "https://en.wikipedia.org/wiki/2026_F%C3%B3rmula_2_Argentina"
   },
   {
+   "titulo": "Dólar blue hoy: a cuánto cotiza el lunes 30 de noviembre - LA NACION",
+   "url": "https://www.lanacion.com.ar/economia/dolar/dolar-blue-hoy-a-cuanto-cotiza-el-lunes-30-de-noviembre-nid30112026/"
+  },
+  {
    "titulo": "Precio más alto del dólar en diciembre 2026 según 15 bancos y consultoras",
    "url": "https://www.iprofesional.com/finanzas/468590-precio-mas-alto-del-dolar-en-diciembre-2026-segun-15-bancos-y-consultoras"
   },
@@ -294,13 +293,9 @@
   {
    "titulo": "El dólar pierde contra la inflación y esto espera el mercado para el resto del año",
    "url": "https://www.iprofesional.com/finanzas/459913-dolar-pierde-contra-inflacion-esto-espera-mercado-para-resto-2026"
-  },
-  {
-   "titulo": "Cotización Dólar Futuro",
-   "url": "https://www.ambito.com/contenidos/dolar-futuro.html"
   }
  ],
- "lecturaDe": "2026-11-30T21:13:18.048Z",
+ "lecturaDe": "2026-11-30T21:15:20.043Z",
  "agenda": [
   {
    "fecha": "2026-12-07",
