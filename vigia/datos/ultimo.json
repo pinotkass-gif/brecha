@@ -1,156 +1,156 @@
 {
  "version": 1,
- "generado": "2026-11-30T21:25:40.122Z",
- "dia": "2026-11-30",
- "momento": "tarde",
+ "generado": "2026-12-02T10:59:42.300Z",
+ "dia": "2026-12-02",
+ "momento": "manana",
  "dolares": {
   "oficial": {
-   "compra": 1580,
-   "venta": 1630,
-   "fecha": "2026-11-30T18:00:00.000Z"
+   "compra": 1590,
+   "venta": 1640,
+   "fecha": "2026-12-01T18:00:00.000Z"
   },
   "blue": {
-   "compra": 1660,
-   "venta": 1680,
-   "fecha": "2026-11-30T20:56:00.000Z"
+   "compra": 1645,
+   "venta": 1665,
+   "fecha": "2026-12-01T20:57:00.000Z"
   },
   "bolsa": {
    "compra": 1652.3,
-   "venta": 1668.4,
-   "fecha": "2026-11-30T20:56:00.000Z"
+   "venta": 1659.7,
+   "fecha": "2026-12-01T20:57:00.000Z"
   },
   "contadoconliqui": {
-   "compra": 1749.3,
-   "venta": 1752.6,
-   "fecha": "2026-11-30T20:56:00.000Z"
+   "compra": 1745.4,
+   "venta": 1747.1,
+   "fecha": "2026-12-01T20:57:00.000Z"
   },
   "mayorista": {
-   "compra": 1601,
-   "venta": 1610,
-   "fecha": "2026-11-30T16:13:00.000Z"
+   "compra": 1608,
+   "venta": 1617,
+   "fecha": "2026-12-01T15:27:00.000Z"
   },
   "cripto": {
-   "compra": 1733.19,
-   "venta": 1742.44,
-   "fecha": "2026-11-30T20:56:00.000Z"
+   "compra": 1741.8,
+   "venta": 1744.84,
+   "fecha": "2026-12-01T20:57:00.000Z"
   },
   "tarjeta": {
-   "compra": 2054,
-   "venta": 2119,
-   "fecha": "2026-11-30T18:00:00.000Z"
+   "compra": 2067,
+   "venta": 2132,
+   "fecha": "2026-12-01T18:00:00.000Z"
   }
  },
  "p2p": {
   "mejor": {
    "id": "bybitp2p",
    "nombre": "Bybit P2P",
-   "precio": 1740
+   "precio": 1735
   },
   "top": [
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1740
+    "precio": 1735
    },
    {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1734.36
+    "precio": 1729.05
    },
    {
     "id": "binancep2p",
     "nombre": "Binance P2P",
-    "precio": 1730
+    "precio": 1727.6
    },
    {
-    "id": "kucoinp2p",
-    "nombre": "KuCoin P2P",
-    "precio": 1729.92
+    "id": "bingxp2p",
+    "nombre": "BingX P2P",
+    "precio": 1727.44
    },
    {
     "id": "bitgetp2p",
     "nombre": "Bitget P2P",
-    "precio": 1729.91
+    "precio": 1727.35
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1730
+   "precio": 1727.6
   }
  },
  "brechas": [
   {
    "id": "blue",
    "nombre": "Blue",
-   "precio": 1680,
-   "pct": 3.07,
-   "pctSemana": 4.69,
-   "cambio": -1.62,
+   "precio": 1665,
+   "pct": 1.52,
+   "pctSemana": 5.26,
+   "cambio": -3.74,
    "nota": "venta del blue contra venta del oficial"
   },
   {
    "id": "mep",
    "nombre": "MEP",
-   "precio": 1668.4,
-   "pct": 2.36,
-   "pctSemana": 8.94,
-   "cambio": -6.58,
+   "precio": 1659.7,
+   "pct": 1.2,
+   "pctSemana": 4.96,
+   "cambio": -3.76,
    "nota": "venta del MEP contra venta del oficial"
   },
   {
    "id": "ccl",
    "nombre": "CCL",
-   "precio": 1752.6,
-   "pct": 7.52,
-   "pctSemana": 12.89,
-   "cambio": -5.37,
+   "precio": 1747.1,
+   "pct": 6.53,
+   "pctSemana": 11.28,
+   "cambio": -4.75,
    "nota": "venta del CCL contra venta del oficial"
   },
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1733.19,
-   "pct": 6.33,
-   "pctSemana": 9.85,
-   "cambio": -3.52,
+   "precio": 1741.8,
+   "pct": 6.21,
+   "pctSemana": 8.3,
+   "cambio": -2.09,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
  "bcra": {
   "reservas": {
-   "valor": 48733,
-   "fecha": "2026-11-26",
-   "cambioSemana": -634
+   "valor": 48706,
+   "fecha": "2026-11-27",
+   "cambioSemana": -42
   },
   "mayorista": {
-   "valor": 1608.47,
-   "fecha": "2026-11-30"
+   "valor": 1619.25,
+   "fecha": "2026-12-01"
   },
   "banda": {
-   "piso": 698.44,
-   "techo": 1989.12,
-   "fecha": "2026-11-30",
-   "distanciaTechoPct": 23.67
+   "piso": 697.44,
+   "techo": 1991.91,
+   "fecha": "2026-12-02",
+   "distanciaTechoPct": 23.01
   },
   "compras": {
    "semana": 0,
-   "dias": 2,
+   "dias": 1,
    "ultima": {
-    "fecha": "2026-11-25",
+    "fecha": "2026-11-26",
     "valor": 0
    }
   },
   "plazoFijo30": {
-   "tna": 20.97,
-   "fecha": "2026-11-27"
+   "tna": 21.44,
+   "fecha": "2026-11-30"
   }
  },
  "riesgo": {
-  "valor": 960,
-  "fecha": "2026-11-27",
-  "semana": 1035,
-  "cambioSemana": -75,
+  "valor": 985,
+  "fecha": "2026-11-30",
+  "semana": 1067,
+  "cambioSemana": -82,
   "max30": 1094
  },
  "inflacion": {
@@ -162,178 +162,61 @@
   {
    "id": "blue",
    "titulo": "Brecha blue",
-   "nivel": "rojo",
-   "texto": "El blue está +3,07 % arriba del oficial (hace una semana +4,69 %).",
+   "nivel": "amarillo",
+   "texto": "El blue está +1,52 % arriba del oficial (hace una semana +5,26 %).",
    "regla": "Brecha blue: menos de 1,5 % tranquilo, desde 3 % presión."
   },
   {
    "id": "ccl",
    "titulo": "Brecha CCL",
    "nivel": "amarillo",
-   "texto": "El CCL está +7,52 % arriba del oficial (hace una semana +12,89 %).",
+   "texto": "El CCL está +6,53 % arriba del oficial (hace una semana +11,28 %).",
    "regla": "Brecha CCL (dólar para sacar afuera): menos de 3 % tranquilo, desde 8 % presión."
   },
   {
    "id": "riesgo",
    "titulo": "Riesgo país",
    "nivel": "amarillo",
-   "texto": "960 puntos (hace una semana 1.035); el máximo del último mes fue 1.094.",
+   "texto": "985 puntos (hace una semana 1.067); el máximo del último mes fue 1.094.",
    "regla": "Riesgo país: menos de 800 tranquilo, desde 1.000 presión; si sube más de 10 % en una semana, al menos amarillo."
   },
   {
    "id": "banda",
    "titulo": "Banda cambiaria",
    "nivel": "verde",
-   "texto": "El mayorista ($ 1.608,47) está 23,67 % debajo del techo de la banda ($ 1.989,12).",
+   "texto": "El mayorista ($ 1.619,25) está 23,01 % debajo del techo de la banda ($ 1.991,91).",
    "regla": "Distancia del mayorista al techo de la banda: más de 15 % tranquilo, menos de 5 % presión (el BCRA tendría que vender)."
   },
   {
    "id": "reservas",
    "titulo": "Reservas del BCRA",
-   "nivel": "amarillo",
-   "texto": "USD 48,7 mil millones; en la semana bajaron USD 634 millones; el BCRA no compró dólares en el mercado.",
+   "nivel": "verde",
+   "texto": "USD 48,7 mil millones; en la semana bajaron USD 42 millones; el BCRA no compró dólares en el mercado.",
    "regla": "Reservas en la semana: si caen más de USD 500 millones, atención; más de 1.500, presión."
   },
   {
    "id": "tasa",
    "titulo": "Tasa contra inflación",
    "nivel": "amarillo",
-   "texto": "Plazo fijo a 30 días: 20,97 % anual (1,75 % por mes); inflación de octubre: 2,2 %. Tasa real -0,45 % por mes.",
+   "texto": "Plazo fijo a 30 días: 21,44 % anual (1,79 % por mes); inflación de octubre: 2,2 %. Tasa real -0,41 % por mes.",
    "regla": "Tasa real: plazo fijo a 30 días por mes menos la inflación del último mes. Negativa = el peso no rinde y empuja a comprar dólares."
   }
  ],
  "presion": {
   "nivel": "media",
-  "puntos": 6,
+  "puntos": 4,
   "max": 12,
-  "texto": "6 de 12 puntos. En rojo: Brecha blue. En amarillo: Brecha CCL, Riesgo país, Reservas del BCRA, Tasa contra inflación."
+  "texto": "4 de 12 puntos. En amarillo: Brecha blue, Brecha CCL, Riesgo país, Tasa contra inflación."
  },
  "vuelta": {
-  "oficial": 1630,
-  "mejorVenta": 1740,
+  "oficial": 1640,
+  "mejorVenta": 1735,
   "donde": "Bybit P2P",
-  "pctBruto": 6.75
+  "pctBruto": 5.79
  },
  "errores": [],
- "lectura": {
-  "resumen": "El mayorista cerró noviembre en $1.610, un nuevo máximo nominal, con una suba mensual cercana al 5%, más del doble de la inflación proyectada (~1,9%). El oficial en Banco Nación cerró en $1.630 y el riesgo país bajó a 960, pero con una rueda volátil. El mercado no tiene a mano precios actuales de futuros ni el REM de noviembre.",
-  "queMovio": [
-   "El mayorista cerró en $1.610, +$5 (+0,3%) en el día, máximo histórico nominal (Río Negro: https://www.rionegro.com.ar/economia/el-dolar-subio-5-en-noviembre-y-cerro-en-un-nuevo-maximo-nominal-la-lupa-del-mercado-de-cara-a-2027-4820095/)",
-   "En noviembre el mayorista subió 4,95% y en el año suma 10,65% (Infobae: https://www.infobae.com/economia/2026/11/30/el-dolar-subio-5-en-noviembre-y-duplico-a-la-inflacion-proyectada-para-el-mes/). Río Negro da 5,0% en el mes y 10,5% en el año: diferencias chicas entre medios.",
-   "Es la mayor suba mensual desde junio; los medios la atribuyen a más demanda de cobertura, atraso cambiario e incertidumbre por los vencimientos de deuda de 2027 (Código: https://revistacodigos.com/dolar-mayorista-cierre-noviembre-suba-precio/)",
-   "Banda cambiaria: piso $698,44 y techo $1.989,12; el mayorista está a 19,06% del techo (Infobae: https://www.infobae.com/economia/2026/11/30/el-banco-central-concretó-la-mayor-compra-de-dolares-del-mes-y-sumo-mas-de-usd-500-millones-en-noviembre/)",
-   "Oficial en Banco Nación cerró en $1.630 venta y $1.580 compra (Canal26: https://www.canal26.com/economia/2026/11/30/el-dolar-oficial-cerro-noviembre-en-1630-y-el-riesgo-pais-volvio-a-subir-tras-una-rueda-volatil/)",
-   "Blue: Canal26 y Código dicen $1.695, mientras DolarAPI marca $1.680; la diferencia no se pudo explicar. El blue acumuló +8,3% en noviembre.",
-   "MEP y CCL varían según la fuente: Canal26 da MEP $1.656,65 y CCL $1.732,71; Ámbito da MEP $1.649,43 y CCL $1.747,34 (Ámbito: https://www.ambito.com/finanzas/dolar-hoy-cuanto-cotiza-este-lunes-30-noviembre-n6350620)",
-   "Cripto: Ámbito lo ubica en $1.739,54, y DolarAPI marca $1.733,19 (Ámbito: https://www.ambito.com/finanzas/dolar-hoy-cuanto-cotiza-este-lunes-30-noviembre-n6350620)"
-  ],
-  "esperaMercado": [
-   {
-    "que": "Dólar mayorista a $1.614 en diciembre de 2026 (mediana) y $1.602 (Top 10 de analistas). Hoy el mayorista ya está en $1.610. Es el REM de octubre, publicado el 6/10; no se encontró el de noviembre.",
-    "quien": "Analistas del REM del BCRA (pronósticos de analistas, no del organismo)",
-    "fuente": "https://www.mdzol.com/economia/2026/10/7/a-cuanto-llegara-el-dolar-en-diciembre-segun-las-consultoras-del-banco-central-y-a-cuanto-estara-en-1986329.html"
-   },
-   {
-    "que": "Dólar a unos $1.945 a 12 meses",
-    "quien": "Analistas del REM del BCRA (edición de octubre)",
-    "fuente": "https://www.diariohuarpe.com/nota/cuanto-proyectan-las-consultoras-del-bcra-que-valdra-el-dolar-en-diciembre-2026-202610714390"
-   },
-   {
-    "que": "Futuros de dólar a fin de año a $1.596. Dato viejo, de fines de septiembre; no se encontró el precio actual de los futuros.",
-    "quien": "Contratos de futuros en A3 Mercados",
-    "fuente": "https://viapais.com.ar/economia/dolar-esperan-cueste-diciembre-40-economistas-encuestados-bcra_0_FbXdLGKAvK.html"
-   },
-   {
-    "que": "Inflación de noviembre de alrededor de 1,9%",
-    "quien": "Consultoras privadas",
-    "fuente": "https://www.infobae.com/economia/2026/11/30/el-dolar-subio-5-en-noviembre-y-duplico-a-la-inflacion-proyectada-para-el-mes/"
-   }
-  ],
-  "agenda": [
-   {
-    "fecha": "2026-12-11",
-    "evento": "Licitación del Tesoro en pesos",
-    "porque": "Es una licitación de deuda en pesos de diciembre; el resultado muestra cuánto se renueva de los vencimientos y puede mover la liquidez en pesos.",
-    "fuente": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026"
-   }
-  ],
-  "riesgos": [
-   "Atraso cambiario: el mayorista sube algo más de 10% en 2026, bastante menos que la inflación acumulada, que ronda el 28% según Código (Río Negro habla de 26,3% hasta octubre; las cifras difieren).",
-   "Demanda de cobertura e incertidumbre por los vencimientos de deuda de 2027, señaladas como factores de presión.",
-   "Rollover de diciembre: un economista citado por Perfil dice que el cierre de año podría reducir el apetito por riesgo y complicar una licitación grande; a favor, la liquidez luce holgada. Hay vencimientos por unos $36,7 billones a mediados de diciembre según Perfil (Licitaciones.ar habla de $36,4 bi",
-   "Riesgo país volátil: pasó de 1.139 a 960 en pocos días y hoy se movió entre 904 y 985.",
-   "Compras del BCRA flojas: noviembre fue el segundo mes más bajo del año."
-  ],
-  "sesgo": {
-   "direccion": "sin_consenso",
-   "porque": "Las únicas expectativas halladas son viejas: el REM de octubre veía el dólar cerca de $1.602-1.614 en diciembre (hoy ya está en $1.610) y unos $1.945 a 12 meses, y los futuros de septiembre marcaban $1.596 para fin de año. No se encontró el REM de noviembre ni precios actuales de futuros, así que no hay una señal clara para las próximas semanas."
-  },
-  "paraTuVuelta": "La brecha oficial→cripto es de 6,33% con tus datos, pero las fuentes no coinciden en blue, MEP, CCL y cripto, así que conviene chequear en pantalla antes de operar. No se encontraron fechas confirmadas de cambios de reglas ni feriados en las notas; sí hay una licitación del Tesoro el 11/12 que puede mover el mercado.",
-  "modelo": "claude-sonnet-5-5"
- },
- "fuentes": [
-  {
-   "titulo": "El dólar oficial cerró noviembre en $1.630 y el riesgo país volvió a subir tras una rueda volátil",
-   "url": "https://www.canal26.com/economia/2026/11/30/el-dolar-oficial-cerro-noviembre-en-1630-y-el-riesgo-pais-volvio-a-subir-tras-una-rueda-volatil/"
-  },
-  {
-   "titulo": "El dólar subió 5% en noviembre y cerró en un nuevo máximo nominal: la lupa del mercado de cara a 2027 - Diario Río Negro",
-   "url": "https://www.rionegro.com.ar/economia/el-dolar-subio-5-en-noviembre-y-cerro-en-un-nuevo-maximo-nominal-la-lupa-del-mercado-de-cara-a-2027-4820095/"
-  },
-  {
-   "titulo": "El Banco Central concretó la mayor compra de dólares del mes y sumó más de USD 500 millones en noviembre - Infobae",
-   "url": "https://www.infobae.com/economia/2026/11/30/el-banco-central-concreto-la-mayor-compra-de-dolares-del-mes-y-sumo-mas-de-usd-500-millones-en-noviembre/"
-  },
-  {
-   "titulo": "El dólar subió 5% en noviembre y duplicó a la inflación proyectada para el mes - Infobae",
-   "url": "https://www.infobae.com/economia/2026/11/30/el-dolar-subio-5-en-noviembre-y-duplico-a-la-inflacion-proyectada-para-el-mes/"
-  },
-  {
-   "titulo": "El dólar mayorista cerró noviembre en $1.610 y registró su mayor suba mensual desde junio",
-   "url": "https://revistacodigos.com/dolar-mayorista-cierre-noviembre-suba-precio/"
-  },
-  {
-   "titulo": "El dólar mayorista llegó a $1.610 y subió 5% durante noviembre",
-   "url": "https://www.noticiasnqn.com.ar/noticias/2026/11/30/362886-el-dolar-mayorista-llego-a-1610-y-subio-5por_ciento-durante-noviembre"
-  },
-  {
-   "titulo": "El dólar subió casi un 5% en noviembre y superó la inflación proyectada",
-   "url": "https://www.todojujuy.com/el-dolar-subio-casi-un-5-noviembre-y-supero-la-inflacion-proyectada-n299569"
-  },
-  {
-   "titulo": "Dólar hoy: a cuánto cotiza este lunes 30 de noviembre",
-   "url": "https://www.ambito.com/finanzas/dolar-hoy-cuanto-cotiza-este-lunes-30-noviembre-n6350620"
-  },
-  {
-   "titulo": "Dólar mayorista a $1.605: acumula un alza de 4,2% en noviembre mientras bajan los financieros",
-   "url": "https://www.elesquiu.com/economia/2026/11/27/dolar-mayorista-a-1605-acumula-un-alza-de-42-en-noviembre-mientras-bajan-los-financieros-605030.html"
-  },
-  {
-   "titulo": "16 de marzo de 2026 - 17:13",
-   "url": "https://www.diariodecuyo.com.ar/economia/el-dolar-oficial-cayo-y-se-alejo-del-techo-la-banda-cambiaria-n6568328"
-  },
-  {
-   "titulo": "El termómetro del dólar: a qué precio pactan inversores para los próximos meses tras medida del BCRA",
-   "url": "https://www.iprofesional.com/finanzas/444213-dolar-2026-a-que-precio-estan-negociando-inversores-tras-medida-banco-central-argentina"
-  },
-  {
-   "titulo": "La City recalcula el precio del dólar y acota la proyección hasta fin de año - BAE Negocios",
-   "url": "https://www.baenegocios.com/economia/la-city-recalcula-el-precio-del-dolar-y-acota-la-proyeccion-hasta-fin-de-ano/"
-  },
-  {
-   "titulo": "Dólar en Argentina: cuánto se espera que valga a fin de 2026",
-   "url": "https://www.ellitoral.com/economia/mercadocambiario-argentina-dolar-rem-reservas-proyecciones-inflacion-expectativas-analistas-bancocentral-tasasdeinteres_0_fyRO16wQhp.html"
-  },
-  {
-   "titulo": "A cuánto va a llegar el dólar en diciembre 2026, según un informe de consultoras y bancos privados",
-   "url": "https://www.eldestapeweb.com/economia/cuanto-va-llegar-dolar-diciembre-2026-informe-consultoras-bancos-privados-202610121637"
-  },
-  {
-   "titulo": "A cuánto llegará el dólar en diciembre según las consultoras del Banco Central y a cuánto estará en 2027",
-   "url": "https://www.mdzol.com/economia/2026/10/7/a-cuanto-llegara-el-dolar-en-diciembre-segun-las-consultoras-del-banco-central-y-a-cuanto-estara-en-1986329.html"
-  }
- ],
- "lecturaDe": "2026-11-30T21:18:18.441Z",
+ "lectura": null,
+ "lecturaError": "pedile a Claude «reporte diario» en el chat",
  "agenda": [
   {
    "fecha": "2026-12-07",
@@ -348,13 +231,6 @@
    "porque": "Los bancos no abren: no se puede comprar dólar oficial ese día (el cripto y el P2P sí operan).",
    "tipo": "feriado",
    "fuente": null
-  },
-  {
-   "fecha": "2026-12-11",
-   "evento": "Licitación del Tesoro en pesos",
-   "porque": "Es una licitación de deuda en pesos de diciembre; el resultado muestra cuánto se renueva de los vencimientos y puede mover la liquidez en pesos.",
-   "tipo": "noticias",
-   "fuente": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026"
   },
   {
    "fecha": "2026-12-18",
