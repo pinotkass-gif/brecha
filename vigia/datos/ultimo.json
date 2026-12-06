@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generado": "2026-12-06T01:01:43.035Z",
- "dia": "2026-12-05",
- "momento": "manana",
+ "generado": "2026-12-06T20:44:06.368Z",
+ "dia": "2026-12-06",
+ "momento": "tarde",
  "dolares": {
   "oficial": {
    "compra": 1595,
@@ -42,41 +42,41 @@
  },
  "p2p": {
   "mejor": {
-   "id": "bybitp2p",
-   "nombre": "Bybit P2P",
-   "precio": 1768.31
+   "id": "okexp2p",
+   "nombre": "OKX P2P",
+   "precio": 1770.54
   },
   "top": [
    {
-    "id": "bybitp2p",
-    "nombre": "Bybit P2P",
-    "precio": 1768.31
-   },
-   {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1763.66
+    "precio": 1770.54
    },
    {
     "id": "bitgetp2p",
     "nombre": "Bitget P2P",
-    "precio": 1763.1
+    "precio": 1770.51
+   },
+   {
+    "id": "bybitp2p",
+    "nombre": "Bybit P2P",
+    "precio": 1767
+   },
+   {
+    "id": "bingxp2p",
+    "nombre": "BingX P2P",
+    "precio": 1766.19
    },
    {
     "id": "binancep2p",
     "nombre": "Binance P2P",
-    "precio": 1762.03
-   },
-   {
-    "id": "kucoinp2p",
-    "nombre": "KuCoin P2P",
-    "precio": 1761.01
+    "precio": 1764.28
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1762.03
+   "precio": 1764.28
   }
  },
  "brechas": [
@@ -112,8 +112,8 @@
    "nombre": "Tu vuelta (oficial → cripto)",
    "precio": 1735.79,
    "pct": 5.52,
-   "pctSemana": 6.73,
-   "cambio": -1.21,
+   "pctSemana": 6.55,
+   "cambio": -1.03,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
@@ -210,9 +210,9 @@
  },
  "vuelta": {
   "oficial": 1645,
-  "mejorVenta": 1768.31,
-  "donde": "Bybit P2P",
-  "pctBruto": 7.5
+  "mejorVenta": 1770.54,
+  "donde": "OKX P2P",
+  "pctBruto": 7.63
  },
  "errores": [],
  "lectura": null,
