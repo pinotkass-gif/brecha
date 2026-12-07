@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generado": "2026-12-06T20:44:06.368Z",
+ "generado": "2026-12-07T01:17:33.991Z",
  "dia": "2026-12-06",
- "momento": "tarde",
+ "momento": "manana",
  "dolares": {
   "oficial": {
    "compra": 1595,
@@ -42,41 +42,41 @@
  },
  "p2p": {
   "mejor": {
-   "id": "okexp2p",
-   "nombre": "OKX P2P",
-   "precio": 1770.54
+   "id": "bybitp2p",
+   "nombre": "Bybit P2P",
+   "precio": 1773
   },
   "top": [
    {
+    "id": "bybitp2p",
+    "nombre": "Bybit P2P",
+    "precio": 1773
+   },
+   {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1770.54
+    "precio": 1770.29
    },
    {
     "id": "bitgetp2p",
     "nombre": "Bitget P2P",
-    "precio": 1770.51
-   },
-   {
-    "id": "bybitp2p",
-    "nombre": "Bybit P2P",
-    "precio": 1767
+    "precio": 1768.95
    },
    {
     "id": "bingxp2p",
     "nombre": "BingX P2P",
-    "precio": 1766.19
+    "precio": 1766
    },
    {
     "id": "binancep2p",
     "nombre": "Binance P2P",
-    "precio": 1764.28
+    "precio": 1764.16
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1764.28
+   "precio": 1764.16
   }
  },
  "brechas": [
@@ -210,9 +210,9 @@
  },
  "vuelta": {
   "oficial": 1645,
-  "mejorVenta": 1770.54,
-  "donde": "OKX P2P",
-  "pctBruto": 7.63
+  "mejorVenta": 1773,
+  "donde": "Bybit P2P",
+  "pctBruto": 7.78
  },
  "errores": [],
  "lectura": null,
