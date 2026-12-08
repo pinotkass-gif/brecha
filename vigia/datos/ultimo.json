@@ -1,28 +1,28 @@
 {
  "version": 1,
- "generado": "2026-12-07T01:17:33.991Z",
- "dia": "2026-12-06",
+ "generado": "2026-12-08T02:19:20.054Z",
+ "dia": "2026-12-07",
  "momento": "manana",
  "dolares": {
   "oficial": {
    "compra": 1595,
    "venta": 1645,
-   "fecha": "2026-12-04T18:00:00.000Z"
+   "fecha": "2026-12-04T18:55:00.000Z"
   },
   "blue": {
    "compra": 1640,
    "venta": 1660,
-   "fecha": "2026-12-04T21:00:00.000Z"
+   "fecha": "2026-12-08T00:57:00.000Z"
   },
   "bolsa": {
-   "compra": 1641.9,
-   "venta": 1659.4,
-   "fecha": "2026-12-04T21:00:00.000Z"
+   "compra": 1612.5,
+   "venta": 1662.9,
+   "fecha": "2026-12-08T00:57:00.000Z"
   },
   "contadoconliqui": {
    "compra": 1746.8,
    "venta": 1749.1,
-   "fecha": "2026-12-04T21:00:00.000Z"
+   "fecha": "2026-12-08T00:57:00.000Z"
   },
   "mayorista": {
    "compra": 1612,
@@ -30,53 +30,53 @@
    "fecha": "2026-12-04T16:00:00.000Z"
   },
   "cripto": {
-   "compra": 1735.79,
-   "venta": 1744.69,
-   "fecha": "2026-12-04T21:00:00.000Z"
+   "compra": 1732.96,
+   "venta": 1749.64,
+   "fecha": "2026-12-08T00:57:00.000Z"
   },
   "tarjeta": {
    "compra": 2073.5,
    "venta": 2138.5,
-   "fecha": "2026-12-04T18:00:00.000Z"
+   "fecha": "2026-12-04T18:55:00.000Z"
   }
  },
  "p2p": {
   "mejor": {
    "id": "bybitp2p",
    "nombre": "Bybit P2P",
-   "precio": 1773
+   "precio": 1759
   },
   "top": [
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1773
+    "precio": 1759
    },
    {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1770.29
-   },
-   {
-    "id": "bitgetp2p",
-    "nombre": "Bitget P2P",
-    "precio": 1768.95
-   },
-   {
-    "id": "bingxp2p",
-    "nombre": "BingX P2P",
-    "precio": 1766
+    "precio": 1751
    },
    {
     "id": "binancep2p",
     "nombre": "Binance P2P",
-    "precio": 1764.16
+    "precio": 1749.7
+   },
+   {
+    "id": "bingxp2p",
+    "nombre": "BingX P2P",
+    "precio": 1746.5
+   },
+   {
+    "id": "bitgetp2p",
+    "nombre": "Bitget P2P",
+    "precio": 1745.1
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1764.16
+   "precio": 1749.7
   }
  },
  "brechas": [
@@ -92,10 +92,10 @@
   {
    "id": "mep",
    "nombre": "MEP",
-   "precio": 1659.4,
-   "pct": 0.88,
+   "precio": 1662.9,
+   "pct": 1.09,
    "pctSemana": 2.27,
-   "cambio": -1.39,
+   "cambio": -1.18,
    "nota": "venta del MEP contra venta del oficial"
   },
   {
@@ -110,10 +110,10 @@
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1735.79,
-   "pct": 5.52,
-   "pctSemana": 6.55,
-   "cambio": -1.03,
+   "precio": 1732.96,
+   "pct": 5.35,
+   "pctSemana": 6.52,
+   "cambio": -1.17,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
@@ -121,7 +121,7 @@
   "reservas": {
    "valor": 48805,
    "fecha": "2026-12-02",
-   "cambioSemana": 99
+   "cambioSemana": 1371
   },
   "mayorista": {
    "valor": 1619.08,
@@ -134,8 +134,8 @@
    "distanciaTechoPct": 23.2
   },
   "compras": {
-   "semana": 112.16,
-   "dias": 2,
+   "semana": 0,
+   "dias": 1,
    "ultima": {
     "fecha": "2026-12-01",
     "valor": 0
@@ -149,8 +149,8 @@
  "riesgo": {
   "valor": 923,
   "fecha": "2026-12-04",
-  "semana": 960,
-  "cambioSemana": -37,
+  "semana": 985,
+  "cambioSemana": -62,
   "max30": 1094
  },
  "inflacion": {
@@ -177,7 +177,7 @@
    "id": "riesgo",
    "titulo": "Riesgo país",
    "nivel": "amarillo",
-   "texto": "923 puntos (hace una semana 960); el máximo del último mes fue 1.094.",
+   "texto": "923 puntos (hace una semana 985); el máximo del último mes fue 1.094.",
    "regla": "Riesgo país: menos de 800 tranquilo, desde 1.000 presión; si sube más de 10 % en una semana, al menos amarillo."
   },
   {
@@ -191,7 +191,7 @@
    "id": "reservas",
    "titulo": "Reservas del BCRA",
    "nivel": "verde",
-   "texto": "USD 48,8 mil millones; en la semana subieron USD 99 millones; el BCRA compró USD 112 millones en el mercado.",
+   "texto": "USD 48,8 mil millones; en la semana subieron USD 1.371 millones; el BCRA no compró dólares en el mercado.",
    "regla": "Reservas en la semana: si caen más de USD 500 millones, atención; más de 1.500, presión."
   },
   {
@@ -210,9 +210,9 @@
  },
  "vuelta": {
   "oficial": 1645,
-  "mejorVenta": 1773,
+  "mejorVenta": 1759,
   "donde": "Bybit P2P",
-  "pctBruto": 7.78
+  "pctBruto": 6.93
  },
  "errores": [],
  "lectura": null,
