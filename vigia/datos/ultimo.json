@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generado": "2026-12-08T06:29:06.296Z",
+ "generado": "2026-12-08T23:38:07.551Z",
  "dia": "2026-12-08",
- "momento": "manana",
+ "momento": "tarde",
  "dolares": {
   "oficial": {
    "compra": 1595,
@@ -12,17 +12,17 @@
   "blue": {
    "compra": 1640,
    "venta": 1660,
-   "fecha": "2026-12-08T00:57:00.000Z"
+   "fecha": "2026-12-08T23:26:00.000Z"
   },
   "bolsa": {
    "compra": 1612.5,
    "venta": 1662.9,
-   "fecha": "2026-12-08T00:57:00.000Z"
+   "fecha": "2026-12-08T23:26:00.000Z"
   },
   "contadoconliqui": {
    "compra": 1746.8,
    "venta": 1749.1,
-   "fecha": "2026-12-08T00:57:00.000Z"
+   "fecha": "2026-12-08T23:26:00.000Z"
   },
   "mayorista": {
    "compra": 1612,
@@ -30,9 +30,9 @@
    "fecha": "2026-12-04T16:00:00.000Z"
   },
   "cripto": {
-   "compra": 1732.96,
-   "venta": 1749.64,
-   "fecha": "2026-12-08T00:57:00.000Z"
+   "compra": 1700.94,
+   "venta": 1741.24,
+   "fecha": "2026-12-08T23:26:00.000Z"
   },
   "tarjeta": {
    "compra": 2073.5,
@@ -44,39 +44,39 @@
   "mejor": {
    "id": "bybitp2p",
    "nombre": "Bybit P2P",
-   "precio": 1759
+   "precio": 1758
   },
   "top": [
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1759
+    "precio": 1758
    },
    {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1751.4
-   },
-   {
-    "id": "binancep2p",
-    "nombre": "Binance P2P",
-    "precio": 1748.18
-   },
-   {
-    "id": "bingxp2p",
-    "nombre": "BingX P2P",
-    "precio": 1746.6
+    "precio": 1749.15
    },
    {
     "id": "bitgetp2p",
     "nombre": "Bitget P2P",
-    "precio": 1742.55
+    "precio": 1747.38
+   },
+   {
+    "id": "bingxp2p",
+    "nombre": "BingX P2P",
+    "precio": 1744.14
+   },
+   {
+    "id": "binancep2p",
+    "nombre": "Binance P2P",
+    "precio": 1743.82
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1748.18
+   "precio": 1743.82
   }
  },
  "brechas": [
@@ -110,10 +110,10 @@
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1732.96,
-   "pct": 5.35,
+   "precio": 1700.94,
+   "pct": 3.4,
    "pctSemana": 6.33,
-   "cambio": -0.98,
+   "cambio": -2.93,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
@@ -140,10 +140,10 @@
   }
  },
  "riesgo": {
-  "valor": 923,
-  "fecha": "2026-12-04",
+  "valor": 951,
+  "fecha": "2026-12-07",
   "semana": 969,
-  "cambioSemana": -46,
+  "cambioSemana": -18,
   "max30": 1094
  },
  "inflacion": {
@@ -170,7 +170,7 @@
    "id": "riesgo",
    "titulo": "Riesgo país",
    "nivel": "amarillo",
-   "texto": "923 puntos (hace una semana 969); el máximo del último mes fue 1.094.",
+   "texto": "951 puntos (hace una semana 969); el máximo del último mes fue 1.094.",
    "regla": "Riesgo país: menos de 800 tranquilo, desde 1.000 presión; si sube más de 10 % en una semana, al menos amarillo."
   },
   {
@@ -203,9 +203,9 @@
  },
  "vuelta": {
   "oficial": 1645,
-  "mejorVenta": 1759,
+  "mejorVenta": 1758,
   "donde": "Bybit P2P",
-  "pctBruto": 6.93
+  "pctBruto": 6.87
  },
  "errores": [],
  "lectura": null,
