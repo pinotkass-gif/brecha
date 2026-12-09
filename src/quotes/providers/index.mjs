@@ -1,6 +1,7 @@
 // Capa de proveedores de cotizaciones. Para sumar una fuente nueva: un archivo que exporte un objeto
 // con esta forma y agregarlo a PROVEEDORES. El motor financiero no cambia.
 import { proveedorDolarAPI } from './dolarapi.mjs';
+import { proveedorConVivo } from './vivo.mjs';
 
 /**
  * @typedef {object} CotizacionFuente
@@ -25,8 +26,11 @@ import { proveedorDolarAPI } from './dolarapi.mjs';
  * @property {(opts: {fetchImpl?: typeof fetch, timeoutMs?: number, ahora?: () => Date}) => Promise<RespuestaProveedor>} obtener
  */
 
-export const PROVEEDORES = [proveedorDolarAPI];
-export const proveedorPorDefecto = proveedorDolarAPI;
+// Por defecto: DolarAPI + oficial y blue al minuto (CriptoYa) + MEP y CCL de los bonos con el mercado abierto (data912).
+// proveedorDolarAPI sigue disponible solo.
+export const PROVEEDORES = [proveedorConVivo];
+export { proveedorDolarAPI };
+export const proveedorPorDefecto = proveedorConVivo;
 export const proveedorPorId = (id) => PROVEEDORES.find((p) => p.id === id) ?? null;
 
 /** Verifica que un objeto cumpla la forma de proveedor. Devuelve la lista de faltantes. */

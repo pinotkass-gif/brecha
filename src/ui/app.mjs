@@ -272,6 +272,22 @@ function renderCotizaciones() {
   }).join('');
 }
 
+/** Fuente del dato que se está usando en un mercado (DolarAPI, CriptoYa o los bonos). */
+const fuenteMercado = (id) => (cot.mercados[id]?.origen === 'api' && cot.mercados[id].fuente) || PROVEEDOR.nombre;
+
+/** «; al minuto: Oficial y Blue (CriptoYa), MEP y CCL (Bonos AL30 (data912))» si hubo datos más nuevos que DolarAPI. */
+function alMinutoTxt() {
+  const grupos = new Map();
+  for (const id of IDS_MERCADOS) {
+    const f = fuenteMercado(id);
+    if (cot.mercados[id].origen !== 'api' || f === PROVEEDOR.nombre) continue;
+    grupos.set(f, [...(grupos.get(f) ?? []), mercadoPorId(id).nombre]);
+  }
+  if (!grupos.size) return '';
+  const y = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0]);
+  return `; al minuto: ${[...grupos].map(([f, ns]) => `${y(ns)} (${f})`).join(', ')}`;
+}
+
 function renderEstadoConsulta() {
   const el = $('#estado-consulta');
   const u = cot.ultimaConsulta;
@@ -282,7 +298,7 @@ function renderEstadoConsulta() {
   const intentos = u.intentos > 1 ? ` (${u.intentos} intentos)` : '';
   if (u.ok) {
     const falt = u.faltantes?.length ? ` · faltaron: ${u.faltantes.map((id) => mercadoPorId(id).nombre).join(', ')}` : '';
-    el.textContent = `Consultado ${fecha(u.at)} · ${PROVEEDOR.nombre}${intentos}${falt} · cotizaciones de referencia.${nota}`;
+    el.textContent = `Consultado ${fecha(u.at)} · ${PROVEEDOR.nombre}${intentos}${alMinutoTxt()}${falt} · cotizaciones de referencia.${nota}`;
   } else {
     el.classList.add('error');
     const hay = IDS_MERCADOS.some((id) => cot.mercados[id].compra || cot.mercados[id].venta);
@@ -490,10 +506,11 @@ function renderCalle() {
   const apiTxt = api ? formatARS(api) : 'sin dato';
   if (document.activeElement !== $('#blue-calle-precio')) $('#blue-calle-precio').value = calle ? formatQuote(toDec(calle.venta)) : '';
   $('#blue-calle-quitar').hidden = !calle;
+  $('#blue-calle-quitar').textContent = `Usar el de ${fuenteMercado('blue')}`;
   const aviso = calle ? avisoCalle(calle, api) : null;
   $('#blue-calle-estado').textContent = calle
-    ? `Usando tu blue de la calle: ${formatARS(toDec(calle.venta))} (lo cargaste el ${fecha(calle.at)}). Blue en DolarAPI: ${apiTxt}.${aviso ? ` ${aviso}` : ''}`
-    : `Ahora usa el blue de DolarAPI (${apiTxt}). Si en la calle conseguís el billete a otro precio, cargalo acá: queda guardado para la próxima.`;
+    ? `Usando tu blue de la calle: ${formatARS(toDec(calle.venta))} (lo cargaste el ${fecha(calle.at)}). Blue en ${fuenteMercado('blue')}: ${apiTxt}.${aviso ? ` ${aviso}` : ''}`
+    : `Ahora usa el blue de ${fuenteMercado('blue')} (${apiTxt}). Si en la calle conseguís el billete a otro precio, cargalo acá: queda guardado para la próxima.`;
 }
 function guardarCalle(nuevo) {
   calle = nuevo;
@@ -509,10 +526,10 @@ function textoFuente(id, punta, override) {
   const hoy = precioMercado(id, punta) ? formatQuote(precioMercado(id, punta)) : 'sin dato';
   if (override && sim.guardada?.[punta === 'venta' ? 'base' : 'venta']) return `Precio guardado en «${sim.guardada.nombre}» (${fecha(sim.guardada.fecha)}). Hoy ${def.nombre} ${punta}: ${hoy}`;
   const ex = override ? sim.exch[punta === 'venta' ? 'base' : 'venta'] : null;
-  if (ex?.banco) return `${ex.nombre} · ${ex.manual ? `la cargaste a mano${ex.at ? ` el ${fecha(ex.at)}` : ''}` : `CriptoYa${ex.at ? `, dato de ${fecha(ex.at)}` : ''}`} (${def.nombre} ${punta} en DolarAPI: ${hoy})`;
-  if (ex) return `${ex.nombre} · CriptoYa, ${ex.conComisiones ? 'con' : 'sin'} comisiones${ex.at ? `, precio de las ${hora(ex.at)}` : ''} (${def.nombre} ${punta} en DolarAPI: ${hoy})`;
+  if (ex?.banco) return `${ex.nombre} · ${ex.manual ? `la cargaste a mano${ex.at ? ` el ${fecha(ex.at)}` : ''}` : `CriptoYa${ex.at ? `, dato de ${fecha(ex.at)}` : ''}`} (${def.nombre} ${punta} en ${fuenteMercado(id)}: ${hoy})`;
+  if (ex) return `${ex.nombre} · CriptoYa, ${ex.conComisiones ? 'con' : 'sin'} comisiones${ex.at ? `, precio de las ${hora(ex.at)}` : ''} (${def.nombre} ${punta} en ${fuenteMercado(id)}: ${hoy})`;
   if (override) return `Cargado a mano en la calculadora (${def.nombre} ${punta}: ${hoy})`;
-  if (id === 'blue' && punta === 'venta' && calle) return `Tu blue de la calle, cargado el ${fecha(calle.at)} (blue venta en DolarAPI: ${hoy})`;
+  if (id === 'blue' && punta === 'venta' && calle) return `Tu blue de la calle, cargado el ${fecha(calle.at)} (blue venta en ${fuenteMercado('blue')}: ${hoy})`;
   const m = cot.mercados[id];
   const c = estadoDe(id);
   if (!precioMercado(id, punta)) return `${def.nombre} · ${punta} · sin cotización válida: cargala a mano`;
@@ -1385,7 +1402,7 @@ function bind() {
   };
   $('#blue-calle-guardar').addEventListener('click', guardarCalleDelCampo);
   $('#blue-calle-precio').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); guardarCalleDelCampo(); } });
-  $('#blue-calle-quitar').addEventListener('click', () => { guardarCalle(null); avisar('Listo: vuelve a usar el blue de DolarAPI.'); });
+  $('#blue-calle-quitar').addEventListener('click', () => { guardarCalle(null); avisar(`Listo: vuelve a usar el blue de ${fuenteMercado('blue')}.`); });
   $('#mas-costos').addEventListener('toggle', guardarFormulario);
   $('#reset-base').addEventListener('click', () => { sim.overrideBase = false; delete sim.exch.base; if (sim.guardada) sim.guardada.base = false; sincronizarPrecios(); recalcular(); });
   $('#reset-venta').addEventListener('click', () => { sim.overrideVenta = false; delete sim.exch.venta; if (sim.guardada) sim.guardada.venta = false; sincronizarPrecios(); recalcular(); });
@@ -1553,10 +1570,10 @@ function herramientasParaClaude() {
   return [
     {
       name: 'cotizaciones_de_hoy',
-      description: 'Cotizaciones actuales que tiene Brecha: oficial, blue, MEP, CCL y cripto (DolarAPI) con compra, venta, fecha y si está antigua, el dólar en bancos (Nación automático; Galicia sólo si el usuario la cargó a mano) y el blue de la calle que cargó el usuario (el precio real al que consigue el billete; si está, usalo en vez del blue de DolarAPI). "venta" es lo que paga el usuario al comprar; "compra" es lo que le pagan al vender.',
+      description: 'Cotizaciones actuales que tiene Brecha: oficial, blue, MEP, CCL y cripto (DolarAPI; oficial y blue al minuto de CriptoYa, MEP y CCL de los bonos AL30 con el mercado abierto; cada una con su fuente) con compra, venta, fecha y si está antigua, el dólar en bancos (Nación automático; Galicia sólo si el usuario la cargó a mano) y el blue de la calle que cargó el usuario (el precio real al que consigue el billete; si está, usalo en vez del blue de DolarAPI). "venta" es lo que paga el usuario al comprar; "compra" es lo que le pagan al vender.',
       input_schema: { type: 'object', properties: {} },
       run() {
-        const mercados = Object.fromEntries(IDS_MERCADOS.map((id) => { const m = cot.mercados[id]; const e = estadoDe(id); return [id, m ? { compra: n(m.compra), venta: n(m.venta), fecha: m.fechaFuente ?? m.editadoAt ?? null, origen: m.origen ?? 'api', estado: e.estado } : null]; }));
+        const mercados = Object.fromEntries(IDS_MERCADOS.map((id) => { const m = cot.mercados[id]; const e = estadoDe(id); return [id, m ? { compra: n(m.compra), venta: n(m.venta), fecha: m.fechaFuente ?? m.editadoAt ?? null, origen: m.origen ?? 'api', fuente: m.origen === 'api' ? m.fuente ?? null : null, estado: e.estado } : null]; }));
         const b = bancos?.datosOpciones().filas.map((x) => ({ banco: x.nombre, venta_lo_que_pagas: n(x.compra), compra_lo_que_te_pagan: n(x.venta), origen: x.origen, fecha: x.fecha, aviso: x.motivos.join('; ') || null })) ?? [];
         return { mercados, bancos: b, blue_de_la_calle: calle ? { venta_lo_que_paga: n(calle.venta), cargado: calle.at } : null, consultado: cot.ultimaConsulta?.at ?? null };
       },

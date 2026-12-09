@@ -151,7 +151,7 @@
         <div id="calendario-campos" class="calendario"></div>
         <button type="button" class="btn ghost small" id="politica-restablecer">Restablecer valores</button>
         <p class="hint" id="politica-consulta"></p>
-        <p class="hint">Datos de <a href="https://dolarapi.com/docs/argentina/" rel="noopener" target="_blank">DolarAPI</a>, que los toma de DolarHoy (blue, MEP, CCL y cripto) y Ámbito Financiero (oficial). DolarAPI pide guardar una copia local y no consultar en bucle.</p>
+        <p class="hint">Datos de <a href="https://dolarapi.com/docs/argentina/" rel="noopener" target="_blank">DolarAPI</a>, que los toma de DolarHoy (blue, MEP, CCL y cripto) y Ámbito Financiero (oficial) una vez por hora. Para que no queden atrasados, el oficial (Banco Nación) y el blue se toman al minuto de <a href="https://criptoya.com/api" rel="noopener" target="_blank">CriptoYa</a>, y el MEP y el CCL, con el mercado abierto, de los bonos AL30 (<a href="https://data912.com/" rel="noopener" target="_blank">data912</a>), como hace DolarHoy. Si alguna falla, queda el de DolarAPI. Cada tarjeta dice de dónde vino su dato. DolarAPI pide guardar una copia local y no consultar en bucle.</p>
       </details>
       <details id="calidad-cot" class="politica" data-desde="avanzado">
         <summary>Calidad de las cotizaciones: control entre mercados</summary>
