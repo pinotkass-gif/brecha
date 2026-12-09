@@ -275,7 +275,7 @@ function renderCotizaciones() {
 /** Fuente del dato que se está usando en un mercado (DolarAPI, CriptoYa o los bonos). */
 const fuenteMercado = (id) => (cot.mercados[id]?.origen === 'api' && cot.mercados[id].fuente) || PROVEEDOR.nombre;
 
-/** «; al minuto: Oficial y Blue (CriptoYa), MEP y CCL (Bonos AL30 (data912))» si hubo datos más nuevos que DolarAPI. */
+/** «; al minuto: Oficial (CriptoYa), MEP y CCL (Bonos AL30 (data912))» si hubo datos más nuevos que DolarAPI. */
 function alMinutoTxt() {
   const grupos = new Map();
   for (const id of IDS_MERCADOS) {
@@ -1570,7 +1570,7 @@ function herramientasParaClaude() {
   return [
     {
       name: 'cotizaciones_de_hoy',
-      description: 'Cotizaciones actuales que tiene Brecha: oficial, blue, MEP, CCL y cripto (DolarAPI; oficial y blue al minuto de CriptoYa, MEP y CCL de los bonos AL30 con el mercado abierto; cada una con su fuente) con compra, venta, fecha y si está antigua, el dólar en bancos (Nación automático; Galicia sólo si el usuario la cargó a mano) y el blue de la calle que cargó el usuario (el precio real al que consigue el billete; si está, usalo en vez del blue de DolarAPI). "venta" es lo que paga el usuario al comprar; "compra" es lo que le pagan al vender.',
+      description: 'Cotizaciones actuales que tiene Brecha: oficial, blue, MEP, CCL y cripto (DolarAPI; oficial al minuto de CriptoYa = Banco Nación, MEP y CCL de los bonos AL30 con el mercado abierto; blue y cripto de DolarHoy vía DolarAPI, hasta 1 h de atraso; cada una con su fuente) con compra, venta, fecha y si está antigua, el dólar en bancos (Nación automático; Galicia sólo si el usuario la cargó a mano) y el blue de la calle que cargó el usuario (el precio real al que consigue el billete; si está, usalo en vez del blue de DolarAPI). "venta" es lo que paga el usuario al comprar; "compra" es lo que le pagan al vender.',
       input_schema: { type: 'object', properties: {} },
       run() {
         const mercados = Object.fromEntries(IDS_MERCADOS.map((id) => { const m = cot.mercados[id]; const e = estadoDe(id); return [id, m ? { compra: n(m.compra), venta: n(m.venta), fecha: m.fechaFuente ?? m.editadoAt ?? null, origen: m.origen ?? 'api', fuente: m.origen === 'api' ? m.fuente ?? null : null, estado: e.estado } : null]; }));

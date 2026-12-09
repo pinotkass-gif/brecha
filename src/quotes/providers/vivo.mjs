@@ -2,7 +2,10 @@
 // así que su dato puede tener hasta una hora de atraso; en un día en que el dólar sube, se ve más bajo que en
 // DolarHoy. Para achicar ese atraso, junto con DolarAPI se consultan:
 //   - CriptoYa GET /api/dolar (CORS abierto, se renueva cada minuto): oficial (= Banco Nación, mismo dato que su
-//     /api/bancostodos) y blue (mismos números que DolarHoy), cada uno con su hora.
+//     /api/bancostodos), con su hora. Su blue es el de Ámbito, otro relevamiento: el 09/12 a las 13:23 DolarHoy
+//     bajó a 1.650 / 1.670 y Ámbito/CriptoYa siguieron en 1.655 / 1.675. Como la referencia del propietario es
+//     DolarHoy, el blue sigue de DolarAPI (= DolarHoy, hasta 1 h de atraso). Para usar el de Ámbito al minuto,
+//     sumar 'blue' a MERCADOS_VIVO.
 //   - data912 GET /live/arg_bonds (CORS abierto, se renueva cada 20 s; proyecto personal gratuito que avisa que
 //     se puede dar de baja, límite 120 consultas/min): MEP y CCL calculados con las puntas del AL30, como hace
 //     DolarHoy. MEP compra = AL30 compra / AL30D venta; MEP venta = AL30 venta / AL30D compra (CCL igual con AL30C).
@@ -21,6 +24,8 @@ export const URL_BONOS = 'https://data912.com/live/arg_bonds';
 export const UMBRAL_VIVO_PCT = 8;
 export const FUENTE_CRIPTOYA = 'CriptoYa';
 export const FUENTE_BONOS = 'Bonos AL30 (data912)';
+/** Mercados que se toman al minuto (el resto, de DolarAPI). */
+export const MERCADOS_VIVO = ['oficial', 'mep', 'ccl'];
 
 const ausente = (x) => x === null || x === undefined;
 const precio = (x) => (typeof x === 'number' && Number.isFinite(x) && x > 0 ? x : null);
@@ -54,7 +59,7 @@ export function armarCotizacion({ compra, venta, fechaFuente, fetchedAt, fuente,
   return { compra: txt(c), venta: txt(v), fechaFuente: fecha, fuente, fuenteOriginal, valido: esValido(problemas), problemas };
 }
 
-/** CriptoYa /api/dolar → { oficial, blue } (bid = compra, ask = venta; timestamp en segundos). */
+/** CriptoYa /api/dolar → { oficial, blue } (bid = compra, ask = venta; timestamp en segundos). El blue es el de Ámbito. */
 export function interpretarCriptoYaDolar(data, fetchedAt) {
   const out = {};
   if (!data || typeof data !== 'object') return out;
@@ -62,7 +67,7 @@ export function interpretarCriptoYaDolar(data, fetchedAt) {
     ? armarCotizacion({ compra: o.bid, venta: o.ask, fechaFuente: o.timestamp * 1000, fetchedAt, fuente: FUENTE_CRIPTOYA, fuenteOriginal })
     : null);
   const oficial = tomar(data.oficial, 'Banco Nación');
-  const blue = tomar(data.blue, null);
+  const blue = tomar(data.blue, 'Ámbito Financiero');
   if (oficial) out.oficial = oficial;
   if (blue) out.blue = blue;
   return out;
@@ -110,7 +115,7 @@ async function pedirJSON(fetchImpl, url, timeoutMs) {
  * Consulta CriptoYa y data912 en paralelo. Nunca falla: lo que no llega queda en `errores`.
  * @returns {Promise<{cotizaciones: Record<string, object>, errores: string[]}>}
  */
-export async function obtenerVivo({ fetchImpl = globalThis.fetch, timeoutMs = 6000, ahora = () => new Date(), cal = {} } = {}) {
+export async function obtenerVivo({ fetchImpl = globalThis.fetch, timeoutMs = 6000, ahora = () => new Date(), cal = {}, mercados = MERCADOS_VIVO } = {}) {
   const fetchedAt = ahora().toISOString();
   const errores = [];
   const bonosAbiertos = mercadoAbierto(Date.parse(fetchedAt), HORARIOS_DEFECTO.mep, cal);
@@ -123,7 +128,8 @@ export async function obtenerVivo({ fetchImpl = globalThis.fetch, timeoutMs = 60
   ]);
   let cotizaciones = {};
   try {
-    cotizaciones = { ...interpretarCriptoYaDolar(cy, fetchedAt), ...mepCclDeBonos(bonos, fetchedAt, { cal }) };
+    const todas = { ...interpretarCriptoYaDolar(cy, fetchedAt), ...mepCclDeBonos(bonos, fetchedAt, { cal }) };
+    cotizaciones = Object.fromEntries(Object.entries(todas).filter(([id]) => mercados.includes(id)));
   } catch {
     errores.push('formato inesperado');
   }
@@ -159,7 +165,7 @@ export function combinar(base, vivo, { umbralPct = UMBRAL_VIVO_PCT } = {}) {
   return { ...base, cotizaciones, faltantes, refrescados };
 }
 
-/** DolarAPI + datos al minuto. Mismo id y nombre que DolarAPI: la consulta, la espera y los textos no cambian. */
+/** DolarAPI + oficial, MEP y CCL al minuto. Mismo id y nombre que DolarAPI: la consulta, la espera y los textos no cambian. */
 export const proveedorConVivo = {
   ...proveedorDolarAPI,
   fuentesOriginales: { ...proveedorDolarAPI.fuentesOriginales, oficial: 'Banco Nación (CriptoYa) o Ámbito Financiero', mep: 'AL30 (data912) o DolarHoy', ccl: 'AL30 (data912) o DolarHoy' },
