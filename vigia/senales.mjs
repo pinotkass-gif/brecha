@@ -79,22 +79,51 @@ export function leerBcra(respuestas) {
 /** Ids de las series del BCRA (API de estadísticas v4). */
 export const BCRA = { reservas: 1, mayorista: 5, bandaInferior: 1187, bandaSuperior: 1188, plazoFijo30: 1207, comprasDivisas: 78 };
 
-export function resumirBcra(b, hoy) {
-  const semana = diaMenos(hoy, 7);
+const diaMas = (dia, n) => diaMenos(dia, -n);
+const esFinde = (dia) => [0, 6].includes(new Date(`${dia}T12:00:00Z`).getUTCDay());
+
+/** ¿Es el último día hábil de su mes? (sin sábados, domingos ni feriados) */
+export function esUltimoHabil(dia, feriados = new Set()) {
+  let d = dia;
+  do d = diaMas(d, 1); while (esFinde(d) || feriados.has(d));
+  return d.slice(0, 7) !== dia.slice(0, 7);
+}
+
+/** Días sin bancos: AAAA-MM-DD de los feriados de ArgentinaDatos. */
+export const diasFeriados = (lista) => new Set((Array.isArray(lista) ? lista : []).map((f) => String(f?.fecha ?? '').slice(0, 10)).filter((f) => /^\d{4}-\d{2}-\d{2}$/.test(f)));
+
+/** Un dato del BCRA más viejo que esto no prende el semáforo (el BCRA publica con 2 a 4 días hábiles de atraso). */
+export const BCRA_VIEJO_DIAS = 10;
+
+/**
+ * Resumen del BCRA. Las series llegan con días de atraso, así que todo se mide contra la fecha del ÚLTIMO DATO
+ * (no contra hoy) y se dice esa fecha. Reservas: el último día hábil de cada mes bajan USD 1.400–1.600 M por un
+ * movimiento técnico de los bancos y vuelven al día siguiente (julio a noviembre de 2026, serie 1): ese día no se usa
+ * para el semáforo (se muestra aparte en `finDeMes`).
+ */
+export function resumirBcra(b, hoy, { feriados = new Set() } = {}) {
   const ultimo = (id) => b[id]?.[0] ?? null;
-  const al = (id, dia) => b[id]?.find((x) => x.fecha <= dia) ?? null;
-  const res = ultimo(BCRA.reservas);
-  const resAntes = al(BCRA.reservas, semana);
+  const res = b[BCRA.reservas] ?? [];
+  const sinFinDeMes = (x) => !esUltimoHabil(x.fecha, feriados);
+  const ref = res.find(sinFinDeMes) ?? res[0] ?? null;
+  const resAntes = ref ? res.find((x) => x.fecha <= diaMenos(ref.fecha, 7) && sinFinDeMes(x)) ?? null : null;
   const may = ultimo(BCRA.mayorista);
   const techo = ultimo(BCRA.bandaSuperior);
   const piso = ultimo(BCRA.bandaInferior);
   const pf = ultimo(BCRA.plazoFijo30);
-  const compras = (b[BCRA.comprasDivisas] ?? []).filter((x) => x.fecha > semana);
+  const serieC = b[BCRA.comprasDivisas] ?? [];
+  const hastaC = serieC[0]?.fecha ?? null;
+  const compras = hastaC ? serieC.filter((x) => x.fecha > diaMenos(hastaC, 7)) : [];
   return {
-    reservas: res ? { valor: res.valor, fecha: res.fecha, cambioSemana: resAntes ? r2(res.valor - resAntes.valor) : null } : null,
+    reservas: ref ? {
+      valor: ref.valor, fecha: ref.fecha, desde: resAntes?.fecha ?? null,
+      cambioSemana: resAntes ? r2(ref.valor - resAntes.valor) : null,
+      finDeMes: res[0] && res[0].fecha !== ref.fecha ? { fecha: res[0].fecha, valor: res[0].valor } : null,
+      viejo: ref.fecha < diaMenos(hoy, BCRA_VIEJO_DIAS),
+    } : null,
     mayorista: may ? { valor: r2(may.valor), fecha: may.fecha } : null,
     banda: techo ? { piso: piso?.valor ?? null, techo: techo.valor, fecha: techo.fecha, distanciaTechoPct: may ? r2((techo.valor / may.valor - 1) * 100) : null } : null,
-    compras: compras.length ? { semana: r2(compras.reduce((a, x) => a + x.valor, 0)), dias: compras.length, ultima: compras[0] } : null,
+    compras: compras.length ? { semana: r2(compras.reduce((a, x) => a + x.valor, 0)), dias: compras.length, ultima: compras[0], desde: compras.at(-1).fecha, hasta: hastaC } : null,
     plazoFijo30: pf ? { tna: pf.valor, fecha: pf.fecha } : null,
   };
 }
@@ -156,10 +185,18 @@ export function semaforos({ brechas, bcra, riesgo, inflacion }) {
     const n = d < REGLAS.banda.rojo ? 'rojo' : d < REGLAS.banda.amarillo ? 'amarillo' : 'verde';
     out.push({ id: 'banda', titulo: 'Banda cambiaria', nivel: n, texto: `El mayorista ($ ${fmt(bcra.mayorista.valor)}) está ${fmt(d)} % debajo del techo de la banda ($ ${fmt(bcra.banda.techo)}).`, regla: REGLAS.banda.texto });
   }
-  if (bcra.reservas?.cambioSemana !== null && bcra.reservas?.cambioSemana !== undefined) {
-    const c = bcra.reservas.cambioSemana;
+  const res = bcra.reservas;
+  if (res && !res.viejo && res.cambioSemana !== null && res.cambioSemana !== undefined) {
+    const c = res.cambioSemana;
     const n = c <= REGLAS.reservas.rojo ? 'rojo' : c <= REGLAS.reservas.amarillo ? 'amarillo' : 'verde';
-    out.push({ id: 'reservas', titulo: 'Reservas del BCRA', nivel: n, texto: `USD ${fmt(bcra.reservas.valor / 1000, 1)} mil millones; en la semana ${c >= 0 ? 'subieron' : 'bajaron'} USD ${Math.abs(c).toLocaleString('es-AR', { maximumFractionDigits: 0 })} millones${!bcra.compras ? '' : bcra.compras.semana > 0 ? `; el BCRA compró USD ${bcra.compras.semana.toLocaleString('es-AR', { maximumFractionDigits: 0 })} millones en el mercado` : bcra.compras.semana < 0 ? `; el BCRA vendió USD ${Math.abs(bcra.compras.semana).toLocaleString('es-AR', { maximumFractionDigits: 0 })} millones` : '; el BCRA no compró dólares en el mercado'}.`, regla: REGLAS.reservas.texto });
+    const mill = (x) => Math.abs(x).toLocaleString('es-AR', { maximumFractionDigits: 0 });
+    const co = bcra.compras;
+    const compras = !co ? ''
+      : ` Del ${ddmm(co.desde)} al ${ddmm(co.hasta)} (último dato de compras) el BCRA ${co.semana > 0 ? `compró USD ${mill(co.semana)} millones en el mercado` : co.semana < 0 ? `vendió USD ${mill(co.semana)} millones` : 'no compró dólares en el mercado'}.`;
+    const fin = res.finDeMes
+      ? ` El dato del ${ddmm(res.finDeMes.fecha)} (USD ${fmt(res.finDeMes.valor / 1000, 1)} mil millones) no se cuenta: el último día hábil de cada mes las reservas bajan por un movimiento técnico de los bancos y vuelven al día siguiente.`
+      : '';
+    out.push({ id: 'reservas', titulo: 'Reservas del BCRA', nivel: n, texto: `USD ${fmt(res.valor / 1000, 1)} mil millones al ${ddmm(res.fecha)} (último dato del BCRA; lo publica con unos días de atraso). Contra el ${ddmm(res.desde)} ${c >= 0 ? 'subieron' : 'bajaron'} USD ${mill(c)} millones.${compras}${fin}`, regla: REGLAS.reservas.texto });
   }
   if (bcra.plazoFijo30 && inflacion) {
     const mensual = bcra.plazoFijo30.tna / 12;
@@ -169,6 +206,9 @@ export function semaforos({ brechas, bcra, riesgo, inflacion }) {
   }
   return out;
 }
+
+/** "2026-11-30" → "30/11". */
+const ddmm = (dia) => (typeof dia === 'string' && dia.length >= 10 ? `${dia.slice(8, 10)}/${dia.slice(5, 7)}` : '—');
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 /** "2026-10" → "octubre". */
@@ -199,14 +239,16 @@ export function armarInforme(datos, { ahora = new Date(), momento = 'manana' } =
   const hoy = diaAR(ahora);
   const dolares = leerDolares(datos.dolares);
   const brechas = calcularBrechas(dolares, datos.historicos ?? {}, hoy);
-  const bcra = resumirBcra(leerBcra(datos.bcra), hoy);
+  const bcra = resumirBcra(leerBcra(datos.bcra), hoy, { feriados: diasFeriados(datos.feriados) });
   const riesgo = resumirRiesgo(datos.riesgo, hoy);
   const inflacion = resumirInflacion(datos.inflacion);
   const semas = semaforos({ brechas, bcra, riesgo, inflacion });
+  const errores = [...(datos.errores ?? [])];
+  if (bcra.reservas?.viejo) errores.push(`Reservas del BCRA: el último dato es del ${ddmm(bcra.reservas.fecha)}, muy viejo para el semáforo`);
   return {
     version: 1, generado: ahora.toISOString(), dia: hoy, momento,
     dolares, p2p: datos.p2p ?? null, brechas, bcra, riesgo, inflacion,
     semaforos: semas, presion: presion(semas), vuelta: tuVuelta(dolares, datos.p2p),
-    errores: [...(datos.errores ?? [])],
+    errores,
   };
 }

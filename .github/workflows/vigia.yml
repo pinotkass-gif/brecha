@@ -5,9 +5,14 @@
 name: Vigía cambiario
 
 on:
+  # Disparo principal: un servidor empuja a la rama «disparo» a las 9:28 y 16:28 y la tarea arranca al instante.
+  # Los horarios programados de GitHub llegan con horas de atraso (o no llegan), así que quedan sólo de respaldo:
+  # correr.mjs --automatico no hace nada fuera de horario ni si ya salió el informe de ese momento.
+  push:
+    branches: [disparo]
   schedule:
-    - cron: '20 12 * * *' # 9:20 en Buenos Aires (GitHub suele demorar unos minutos)
-    - cron: '20 19 * * *' # 16:20 en Buenos Aires
+    - cron: '35 12 * * *' # respaldo de la mañana (9:35 en Buenos Aires)
+    - cron: '35 19 * * *' # respaldo de la tarde (16:35)
   workflow_dispatch:
     inputs:
       momento:
@@ -28,6 +33,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # también cuando la dispara la rama «disparo»: el programa y los informes están en main
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -39,7 +46,13 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MOMENTO: ${{ inputs.momento }}
-        run: node vigia/correr.mjs ${MOMENTO:+--momento "$MOMENTO"}
+          EVENTO: ${{ github.event_name }}
+          PRUEBA: ${{ contains(github.event.head_commit.message, '[prueba]') }}
+        # A mano (Run workflow) o con «[prueba]» en el disparo: corre siempre. Si no, sólo en horario y una vez por momento.
+        run: |
+          AUTO=""
+          if [ "$EVENTO" != "workflow_dispatch" ] && [ "$PRUEBA" != "true" ]; then AUTO="--automatico"; fi
+          node vigia/correr.mjs ${MOMENTO:+--momento "$MOMENTO"} $AUTO
       - name: Guardar el informe en la página
         run: |
           git config user.name "vigia-brecha"
