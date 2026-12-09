@@ -1,119 +1,119 @@
 {
  "version": 1,
- "generado": "2026-12-09T04:09:31.333Z",
+ "generado": "2026-12-09T16:03:10.549Z",
  "dia": "2026-12-09",
  "momento": "manana",
  "dolares": {
   "oficial": {
    "compra": 1595,
    "venta": 1645,
-   "fecha": "2026-12-04T18:55:00.000Z"
+   "fecha": "2026-12-09T12:05:00.000Z"
   },
   "blue": {
-   "compra": 1640,
-   "venta": 1660,
-   "fecha": "2026-12-08T23:26:00.000Z"
+   "compra": 1650,
+   "venta": 1670,
+   "fecha": "2026-12-09T15:06:00.000Z"
   },
   "bolsa": {
-   "compra": 1612.5,
-   "venta": 1662.9,
-   "fecha": "2026-12-08T23:26:00.000Z"
+   "compra": 1654.6,
+   "venta": 1656.7,
+   "fecha": "2026-12-09T15:06:00.000Z"
   },
   "contadoconliqui": {
-   "compra": 1746.8,
-   "venta": 1749.1,
-   "fecha": "2026-12-08T23:26:00.000Z"
+   "compra": 1749.6,
+   "venta": 1750.1,
+   "fecha": "2026-12-09T15:06:00.000Z"
   },
   "mayorista": {
-   "compra": 1612,
-   "venta": 1621,
-   "fecha": "2026-12-04T16:00:00.000Z"
+   "compra": 1615,
+   "venta": 1624,
+   "fecha": "2026-12-09T11:20:00.000Z"
   },
   "cripto": {
-   "compra": 1700.94,
-   "venta": 1741.24,
-   "fecha": "2026-12-08T23:26:00.000Z"
+   "compra": 1744.71,
+   "venta": 1748,
+   "fecha": "2026-12-09T15:06:00.000Z"
   },
   "tarjeta": {
    "compra": 2073.5,
    "venta": 2138.5,
-   "fecha": "2026-12-04T18:55:00.000Z"
+   "fecha": "2026-12-09T12:05:00.000Z"
   }
  },
  "p2p": {
   "mejor": {
    "id": "bybitp2p",
    "nombre": "Bybit P2P",
-   "precio": 1758
+   "precio": 1743
   },
   "top": [
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1758
+    "precio": 1743
    },
    {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1747.33
-   },
-   {
-    "id": "bitgetp2p",
-    "nombre": "Bitget P2P",
-    "precio": 1745.62
-   },
-   {
-    "id": "bingxp2p",
-    "nombre": "BingX P2P",
-    "precio": 1744.51
+    "precio": 1741
    },
    {
     "id": "binancep2p",
     "nombre": "Binance P2P",
-    "precio": 1744.46
+    "precio": 1740.01
+   },
+   {
+    "id": "kucoinp2p",
+    "nombre": "KuCoin P2P",
+    "precio": 1740
+   },
+   {
+    "id": "bingxp2p",
+    "nombre": "BingX P2P",
+    "precio": 1738.41
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1744.46
+   "precio": 1740.01
   }
  },
  "brechas": [
   {
    "id": "blue",
    "nombre": "Blue",
-   "precio": 1660,
-   "pct": 0.91,
+   "precio": 1670,
+   "pct": 1.52,
    "pctSemana": 1.52,
-   "cambio": -0.61,
+   "cambio": 0,
    "nota": "venta del blue contra venta del oficial"
   },
   {
    "id": "mep",
    "nombre": "MEP",
-   "precio": 1662.9,
-   "pct": 1.09,
+   "precio": 1656.7,
+   "pct": 0.71,
    "pctSemana": 0.52,
-   "cambio": 0.57,
+   "cambio": 0.19,
    "nota": "venta del MEP contra venta del oficial"
   },
   {
    "id": "ccl",
    "nombre": "CCL",
-   "precio": 1749.1,
-   "pct": 6.33,
+   "precio": 1750.1,
+   "pct": 6.39,
    "pctSemana": 5.95,
-   "cambio": 0.38,
+   "cambio": 0.44,
    "nota": "venta del CCL contra venta del oficial"
   },
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1700.94,
-   "pct": 3.4,
+   "precio": 1744.71,
+   "pct": 6.06,
    "pctSemana": 5.46,
-   "cambio": -2.06,
+   "cambio": 0.6,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
@@ -121,7 +121,10 @@
   "reservas": {
    "valor": 48805,
    "fecha": "2026-12-02",
-   "cambioSemana": 0
+   "desde": "2026-11-25",
+   "cambioSemana": 57,
+   "finDeMes": null,
+   "viejo": false
   },
   "mayorista": {
    "valor": 1619.08,
@@ -133,17 +136,26 @@
    "fecha": "2026-12-09",
    "distanciaTechoPct": 23.63
   },
-  "compras": null,
+  "compras": {
+   "semana": 173.66,
+   "dias": 5,
+   "ultima": {
+    "fecha": "2026-12-01",
+    "valor": 0
+   },
+   "desde": "2026-11-25",
+   "hasta": "2026-12-01"
+  },
   "plazoFijo30": {
    "tna": 21.67,
    "fecha": "2026-12-03"
   }
  },
  "riesgo": {
-  "valor": 951,
-  "fecha": "2026-12-07",
+  "valor": 898,
+  "fecha": "2026-12-08",
   "semana": 996,
-  "cambioSemana": -45,
+  "cambioSemana": -98,
   "max30": 1094
  },
  "inflacion": {
@@ -155,22 +167,22 @@
   {
    "id": "blue",
    "titulo": "Brecha blue",
-   "nivel": "verde",
-   "texto": "El blue está +0,91 % arriba del oficial (hace una semana +1,52 %).",
+   "nivel": "amarillo",
+   "texto": "El blue está +1,52 % arriba del oficial (hace una semana +1,52 %).",
    "regla": "Brecha blue: menos de 1,5 % tranquilo, desde 3 % presión."
   },
   {
    "id": "ccl",
    "titulo": "Brecha CCL",
    "nivel": "amarillo",
-   "texto": "El CCL está +6,33 % arriba del oficial (hace una semana +5,95 %).",
+   "texto": "El CCL está +6,39 % arriba del oficial (hace una semana +5,95 %).",
    "regla": "Brecha CCL (dólar para sacar afuera): menos de 3 % tranquilo, desde 8 % presión."
   },
   {
    "id": "riesgo",
    "titulo": "Riesgo país",
    "nivel": "amarillo",
-   "texto": "951 puntos (hace una semana 996); el máximo del último mes fue 1.094.",
+   "texto": "898 puntos (hace una semana 996); el máximo del último mes fue 1.094.",
    "regla": "Riesgo país: menos de 800 tranquilo, desde 1.000 presión; si sube más de 10 % en una semana, al menos amarillo."
   },
   {
@@ -184,7 +196,7 @@
    "id": "reservas",
    "titulo": "Reservas del BCRA",
    "nivel": "verde",
-   "texto": "USD 48,8 mil millones; en la semana subieron USD 0 millones.",
+   "texto": "USD 48,8 mil millones al 02/12 (último dato del BCRA; lo publica con unos días de atraso). Contra el 25/11 subieron USD 57 millones. Del 25/11 al 01/12 (último dato de compras) el BCRA compró USD 174 millones en el mercado.",
    "regla": "Reservas en la semana: si caen más de USD 500 millones, atención; más de 1.500, presión."
   },
   {
@@ -197,17 +209,18 @@
  ],
  "presion": {
   "nivel": "media",
-  "puntos": 3,
+  "puntos": 4,
   "max": 12,
-  "texto": "3 de 12 puntos. En amarillo: Brecha CCL, Riesgo país, Tasa contra inflación."
+  "texto": "4 de 12 puntos. En amarillo: Brecha blue, Brecha CCL, Riesgo país, Tasa contra inflación."
  },
  "vuelta": {
   "oficial": 1645,
-  "mejorVenta": 1758,
+  "mejorVenta": 1743,
   "donde": "Bybit P2P",
-  "pctBruto": 6.87
+  "pctBruto": 5.96
  },
  "errores": [],
+ "automatico": false,
  "lectura": null,
  "lecturaError": "pedile a Claude «reporte diario» en el chat",
  "agenda": [
