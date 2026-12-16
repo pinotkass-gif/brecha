@@ -1,82 +1,82 @@
 {
  "version": 1,
- "generado": "2026-12-15T14:46:37.126Z",
- "dia": "2026-12-15",
- "momento": "manana",
+ "generado": "2026-12-16T21:21:20.269Z",
+ "dia": "2026-12-16",
+ "momento": "tarde",
  "dolares": {
   "oficial": {
-   "compra": 1605,
-   "venta": 1655,
-   "fecha": "2026-12-15T11:05:00.000Z"
+   "compra": 1595,
+   "venta": 1645,
+   "fecha": "2026-12-16T18:05:00.000Z"
   },
   "blue": {
    "compra": 1680,
    "venta": 1700,
-   "fecha": "2026-12-15T14:01:00.000Z"
+   "fecha": "2026-12-16T21:05:00.000Z"
   },
   "bolsa": {
-   "compra": 1665.7,
-   "venta": 1665.7,
-   "fecha": "2026-12-15T14:01:00.000Z"
+   "compra": 1648.5,
+   "venta": 1653.6,
+   "fecha": "2026-12-16T21:05:00.000Z"
   },
   "contadoconliqui": {
-   "compra": 1762.6,
-   "venta": 1762.6,
-   "fecha": "2026-12-15T14:01:00.000Z"
+   "compra": 1743.8,
+   "venta": 1746.3,
+   "fecha": "2026-12-16T21:05:00.000Z"
   },
   "mayorista": {
-   "compra": 1620,
-   "venta": 1629,
-   "fecha": "2026-12-15T10:02:00.000Z"
+   "compra": 1609,
+   "venta": 1618,
+   "fecha": "2026-12-16T15:36:00.000Z"
   },
   "cripto": {
-   "compra": 1754.28,
-   "venta": 1762.68,
-   "fecha": "2026-12-15T14:01:00.000Z"
+   "compra": 1741.63,
+   "venta": 1744.59,
+   "fecha": "2026-12-16T21:05:00.000Z"
   },
   "tarjeta": {
-   "compra": 2086.5,
-   "venta": 2151.5,
-   "fecha": "2026-12-15T11:05:00.000Z"
+   "compra": 2073.5,
+   "venta": 2138.5,
+   "fecha": "2026-12-16T18:05:00.000Z"
   }
  },
  "p2p": {
   "mejor": {
    "id": "okexp2p",
    "nombre": "OKX P2P",
-   "precio": 1754.1
+   "precio": 1755
   },
   "top": [
    {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1754.1
+    "precio": 1755
    },
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1754
-   },
-   {
-    "id": "binancep2p",
-    "nombre": "Binance P2P",
-    "precio": 1752
-   },
-   {
-    "id": "bitgetp2p",
-    "nombre": "Bitget P2P",
-    "precio": 1750.94
+    "precio": 1755
    },
    {
     "id": "bingxp2p",
     "nombre": "BingX P2P",
-    "precio": 1750.41
+    "precio": 1745
+   },
+   {
+    "id": "bitgetp2p",
+    "nombre": "Bitget P2P",
+    "precio": 1743.6
+   },
+   {
+    "id": "kucoinp2p",
+    "nombre": "KuCoin P2P",
+    "precio": 1742
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1752
+   "precio": 1741
   }
  },
  "brechas": [
@@ -84,126 +84,126 @@
    "id": "blue",
    "nombre": "Blue",
    "precio": 1700,
-   "pct": 2.72,
-   "pctSemana": 0.91,
-   "cambio": 1.81,
+   "pct": 3.34,
+   "pctSemana": 1.52,
+   "cambio": 1.82,
    "nota": "venta del blue contra venta del oficial"
   },
   {
    "id": "mep",
    "nombre": "MEP",
-   "precio": 1665.7,
-   "pct": 0.65,
-   "pctSemana": 1.09,
-   "cambio": -0.44,
+   "precio": 1653.6,
+   "pct": 0.52,
+   "pctSemana": 1.48,
+   "cambio": -0.96,
    "nota": "venta del MEP contra venta del oficial"
   },
   {
    "id": "ccl",
    "nombre": "CCL",
-   "precio": 1762.6,
-   "pct": 6.5,
-   "pctSemana": 6.33,
-   "cambio": 0.17,
+   "precio": 1746.3,
+   "pct": 6.16,
+   "pctSemana": 6.38,
+   "cambio": -0.22,
    "nota": "venta del CCL contra venta del oficial"
   },
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1754.28,
-   "pct": 6,
-   "pctSemana": 3.4,
-   "cambio": 2.6,
+   "precio": 1741.63,
+   "pct": 5.87,
+   "pctSemana": 5.44,
+   "cambio": 0.43,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
  "bcra": {
   "reservas": {
-   "valor": 49601,
-   "fecha": "2026-12-10",
-   "desde": "2026-12-03",
-   "cambioSemana": 434,
+   "valor": 49734,
+   "fecha": "2026-12-14",
+   "desde": "2026-12-04",
+   "cambioSemana": 475,
    "finDeMes": null,
    "viejo": false
   },
   "mayorista": {
-   "valor": 1629.41,
-   "fecha": "2026-12-14"
+   "valor": 1620.61,
+   "fecha": "2026-12-16"
   },
   "banda": {
-   "piso": 690.96,
-   "techo": 2010.17,
-   "fecha": "2026-12-15",
-   "distanciaTechoPct": 23.37
+   "piso": 690.47,
+   "techo": 2011.58,
+   "fecha": "2026-12-16",
+   "distanciaTechoPct": 24.12
   },
   "compras": {
-   "semana": 156.55,
+   "semana": 65.55,
    "dias": 3,
    "ultima": {
-    "fecha": "2026-12-09",
-    "valor": 65.55
+    "fecha": "2026-12-11",
+    "valor": 0
    },
-   "desde": "2026-12-03",
-   "hasta": "2026-12-09"
+   "desde": "2026-12-09",
+   "hasta": "2026-12-11"
   },
   "plazoFijo30": {
-   "tna": 22.38,
-   "fecha": "2026-12-11"
+   "tna": 22.31,
+   "fecha": "2026-12-15"
   }
  },
  "riesgo": {
-  "valor": 940,
-  "fecha": "2026-12-11",
-  "semana": 898,
-  "cambioSemana": 42,
+  "valor": 947,
+  "fecha": "2026-12-15",
+  "semana": 911,
+  "cambioSemana": 36,
   "max30": 1094
  },
  "inflacion": {
-  "mes": "2026-10",
-  "valor": 2.2,
-  "anterior": 1.9
+  "mes": "2026-11",
+  "valor": 1.5,
+  "anterior": 2.2
  },
  "semaforos": [
   {
    "id": "blue",
    "titulo": "Brecha blue",
-   "nivel": "amarillo",
-   "texto": "El blue está +2,72 % arriba del oficial (hace una semana +0,91 %).",
+   "nivel": "rojo",
+   "texto": "El blue está +3,34 % arriba del oficial (hace una semana +1,52 %).",
    "regla": "Brecha blue: menos de 1,5 % tranquilo, desde 3 % presión."
   },
   {
    "id": "ccl",
    "titulo": "Brecha CCL",
    "nivel": "amarillo",
-   "texto": "El CCL está +6,50 % arriba del oficial (hace una semana +6,33 %).",
+   "texto": "El CCL está +6,16 % arriba del oficial (hace una semana +6,38 %).",
    "regla": "Brecha CCL (dólar para sacar afuera): menos de 3 % tranquilo, desde 8 % presión."
   },
   {
    "id": "riesgo",
    "titulo": "Riesgo país",
    "nivel": "amarillo",
-   "texto": "940 puntos (hace una semana 898); el máximo del último mes fue 1.094.",
+   "texto": "947 puntos (hace una semana 911); el máximo del último mes fue 1.094.",
    "regla": "Riesgo país: menos de 800 tranquilo, desde 1.000 presión; si sube más de 10 % en una semana, al menos amarillo."
   },
   {
    "id": "banda",
    "titulo": "Banda cambiaria",
    "nivel": "verde",
-   "texto": "El mayorista ($ 1.629,41) está 23,37 % debajo del techo de la banda ($ 2.010,17).",
+   "texto": "El mayorista ($ 1.620,61) está 24,12 % debajo del techo de la banda ($ 2.011,58).",
    "regla": "Distancia del mayorista al techo de la banda: más de 15 % tranquilo, menos de 5 % presión (el BCRA tendría que vender)."
   },
   {
    "id": "reservas",
    "titulo": "Reservas del BCRA",
    "nivel": "verde",
-   "texto": "USD 49,6 mil millones al 10/12 (último dato del BCRA; lo publica con unos días de atraso). Contra el 03/12 subieron USD 434 millones. Del 03/12 al 09/12 (último dato de compras) el BCRA compró USD 157 millones en el mercado.",
+   "texto": "USD 49,7 mil millones al 14/12 (último dato del BCRA; lo publica con unos días de atraso). Contra el 04/12 subieron USD 475 millones. Del 09/12 al 11/12 (último dato de compras) el BCRA compró USD 66 millones en el mercado.",
    "regla": "Reservas en la semana: si caen más de USD 500 millones, atención; más de 1.500, presión."
   },
   {
    "id": "tasa",
    "titulo": "Tasa contra inflación",
-   "nivel": "amarillo",
-   "texto": "Plazo fijo a 30 días: 22,38 % anual (1,87 % por mes); inflación de octubre: 2,2 %. Tasa real -0,34 % por mes.",
+   "nivel": "verde",
+   "texto": "Plazo fijo a 30 días: 22,31 % anual (1,86 % por mes); inflación de noviembre: 1,5 %. Tasa real +0,36 % por mes.",
    "regla": "Tasa real: plazo fijo a 30 días por mes menos la inflación del último mes. Negativa = el peso no rinde y empuja a comprar dólares."
   }
  ],
@@ -211,13 +211,13 @@
   "nivel": "media",
   "puntos": 4,
   "max": 12,
-  "texto": "4 de 12 puntos. En amarillo: Brecha blue, Brecha CCL, Riesgo país, Tasa contra inflación."
+  "texto": "4 de 12 puntos. En rojo: Brecha blue. En amarillo: Brecha CCL, Riesgo país."
  },
  "vuelta": {
-  "oficial": 1655,
-  "mejorVenta": 1754.1,
+  "oficial": 1645,
+  "mejorVenta": 1755,
   "donde": "OKX P2P",
-  "pctBruto": 5.99
+  "pctBruto": 6.69
  },
  "errores": [],
  "automatico": true,
