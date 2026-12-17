@@ -189,14 +189,16 @@ export function crearFuenteBancos({ fetch: f = globalThis.fetch?.bind(globalThis
     const g = storage.get(KEY_COPIA);
     if (!g || typeof g !== 'object' || typeof g.at !== 'string' || Number.isNaN(Date.parse(g.at)) || !g.json) return null;
     const v = validarBancos(g.json);
-    return v.ok ? { at: g.at, filas: v.filas } : null;
+    return v.ok ? { at: g.at, filas: v.filas, parcial: g.parcial === true } : null;
   };
   /** @returns {Promise<{ok: true, at: string, filas: Array, origen: 'red'|'copia', aviso?: string, esperaMs?: number} | {ok: false, error: string, esperaMs?: number}>} */
   async function cargar({ forzar = false } = {}) {
     const t = ahora().getTime();
     mem = mem ?? leer();
     const edad = mem ? t - Date.parse(mem.at) : Infinity;
-    if (mem && !forzar && edad >= 0 && edad < COPIA_MINUTOS * 60e3) return { ok: true, ...mem, origen: 'copia' };
+    // Si en la última consulta una de las dos fuentes falló, la copia vale sólo un minuto (se vuelve a probar)
+    const vale = mem?.parcial ? ESPERA_MANUAL_MS : COPIA_MINUTOS * 60e3;
+    if (mem && !forzar && edad >= 0 && edad < vale) return { ok: true, ...mem, origen: 'copia' };
     const desde = Math.max(ultima, mem ? Date.parse(mem.at) : 0);
     if (forzar && t >= desde && t - desde < ESPERA_MANUAL_MS) {
       const esperaMs = ESPERA_MANUAL_MS - (t - desde);
@@ -219,10 +221,10 @@ export function crearFuenteBancos({ fetch: f = globalThis.fetch?.bind(globalThis
       if (cy.status === 'rejected' && cd.status === 'rejected') throw cy.reason;
       const filas = juntarBancos(cy.status === 'fulfilled' ? cy.value : [], cd.status === 'fulfilled' ? cd.value : []);
       const at = new Date(t).toISOString();
-      mem = { at, filas };
-      // Se guarda en el formato de CriptoYa, con la fuente de cada banco (se revalida al leerlo)
-      storage.trySet(KEY_COPIA, { at, json: Object.fromEntries(filas.map((x) => [x.id, { ask: num(x.ask), totalAsk: num(x.totalAsk), bid: num(x.bid), totalBid: num(x.totalBid), time: x.time, fuente: x.fuente }])) });
       const caida = [cy, cd].map((x, i) => (x.status === 'rejected' ? FUENTES[i] : null)).filter(Boolean);
+      mem = { at, filas, parcial: caida.length > 0 };
+      // Se guarda en el formato de CriptoYa, con la fuente de cada banco (se revalida al leerlo)
+      storage.trySet(KEY_COPIA, { at, json: Object.fromEntries(filas.map((x) => [x.id, { ask: num(x.ask), totalAsk: num(x.totalAsk), bid: num(x.bid), totalBid: num(x.totalBid), time: x.time, fuente: x.fuente }])), parcial: mem.parcial });
       return { ok: true, ...mem, origen: 'red', ...(caida.length ? { aviso: `${caida[0]} no respondió: muestro lo de ${caida[0] === 'CriptoYa' ? 'Comparadolar' : 'CriptoYa'}.` } : {}) };
     } catch (e) {
       const msg = e?.name === 'AbortError' ? 'las fuentes no respondieron' : e instanceof TypeError ? 'sin conexión o las fuentes cortaron por demasiadas consultas seguidas' : e?.message || 'sin conexión';
