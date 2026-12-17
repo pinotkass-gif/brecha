@@ -111,6 +111,7 @@ export function crearOperaciones({ root, storage, ahora = () => new Date(), deCa
     return `<li class="ops-item" data-op="${esc(op.id)}" data-testid="ops-item">
       <p class="ops-linea">${esc(lineaOperacion(op, x))}</p>
       <p>Ganancia calculada <strong class="${tono(x.ganancia)}" data-testid="ops-calculada">${formatARSSigned(x.ganancia)}</strong> (${formatPct(x.gananciaPct)})</p>
+      <p class="hint" data-testid="ops-por-dolar">Por cada dólar que moviste: <strong class="${tono(x.real ?? x.ganancia)}">${formatARSSigned((x.real ?? x.ganancia).div(x.usd))}</strong>${x.real === null ? '' : ' (con lo real)'} · ${formatNumberAR(x.usd, { decimals: 2 })} USD movidos</p>
       ${corr}
       <details class="ops-corregir">
         <summary data-testid="ops-corregir">${x.real === null ? 'Corregir con lo que gané' : 'Cambiar la corrección'}</summary>
@@ -133,13 +134,13 @@ export function crearOperaciones({ root, storage, ahora = () => new Date(), deCa
     const hoy = diaAR(ahora());
     const ayer = diaAR(new Date(ahora().getTime() - 86400000));
     const t = totales(lista);
-    const resumen = lista.length ? `<p class="ops-total" data-testid="ops-total">En total: ${t.n} ${t.n === 1 ? 'vuelta' : 'vueltas'} en ${t.dias} ${t.dias === 1 ? 'día' : 'días'}, ganancia <strong class="${tono(t.ganancia)}">${formatARSSigned(t.ganancia)}</strong>${t.corregidas < t.n ? ` (${t.corregidas ? `${t.corregidas} con lo real y el resto calculado` : 'calculada'})` : ' (todo con lo real)'}.</p>` : '';
+    const resumen = lista.length ? `<p class="ops-total" data-testid="ops-total">En total: ${t.n} ${t.n === 1 ? 'vuelta' : 'vueltas'} en ${t.dias} ${t.dias === 1 ? 'día' : 'días'}, ganancia <strong class="${tono(t.ganancia)}">${formatARSSigned(t.ganancia)}</strong>, <strong class="${tono(t.ganancia)}">${formatARSSigned(t.porDolar)}</strong> por dólar movido (${formatNumberAR(t.usd, { decimals: 0 })} USD)${t.corregidas < t.n ? ` (${t.corregidas ? `${t.corregidas} con lo real y el resto calculado` : 'calculada'})` : ' (todo con lo real)'}.</p>` : '';
     $('#ops-dias').innerHTML = resumen + porDia(lista).map((d) => {
       const nombre = d.dia === hoy ? 'Hoy' : d.dia === ayer ? 'Ayer' : FECHA.format(new Date(`${d.dia}T12:00:00Z`)).replace(/^./, (c) => c.toUpperCase());
       const nota = d.corregidas === d.n ? 'con lo real' : d.corregidas ? `${d.corregidas} de ${d.n} con lo real` : 'calculada';
       return `<section class="ops-dia" data-testid="ops-dia" data-dia="${d.dia}">
         <h3>${esc(nombre)} <span class="unit">${d.dia.slice(8, 10)}/${d.dia.slice(5, 7)}</span></h3>
-        <p class="ops-dia-total" data-testid="ops-dia-total">${d.n} ${d.n === 1 ? 'vuelta' : 'vueltas'} · pusiste ${formatARS(d.pesos, { decimals: 0 })} · ganancia <strong class="${tono(d.ganancia)}">${formatARSSigned(d.ganancia)}</strong> (${formatPct(d.gananciaPct)}, ${nota})</p>
+        <p class="ops-dia-total" data-testid="ops-dia-total">${d.n} ${d.n === 1 ? 'vuelta' : 'vueltas'} · pusiste ${formatARS(d.pesos, { decimals: 0 })} · ganancia <strong class="${tono(d.ganancia)}">${formatARSSigned(d.ganancia)}</strong> (${formatPct(d.gananciaPct)}, ${nota}) · <span data-testid="ops-dia-por-dolar"><strong class="${tono(d.ganancia)}">${formatARSSigned(d.porDolar)}</strong> por dólar (${formatNumberAR(d.usd, { decimals: 0 })} USD)</span></p>
         <ol class="ops-lista">${[...d.ops].reverse().map(({ op, calc }) => htmlOperacion(op, calc)).join('')}</ol>
       </section>`;
     }).join('');

@@ -1,4 +1,5 @@
-// "Dólar oficial en bancos" (Cotizaciones): Galicia, Nación y Macro. Nación viene de CriptoYa; Galicia se carga a mano
+// "Dólar oficial en bancos" (Cotizaciones): todos los bancos (17/12/2026), de CriptoYa y Comparadolar (el dato más
+// nuevo de las dos); los que no tienen dato al día van juntos al final, plegados. Antes: Galicia, Nación y Macro; Galicia se carga a mano
 // porque no hay una fuente al día que el navegador pueda leer (ver src/bancos/bancos.mjs); Macro muestra de cuándo es
 // su último dato. Lo cargado a mano se valida y se guarda en el navegador; todo se muestra escapado.
 import { BANCOS, MANUALES, KEY_MANUAL, crearFuenteBancos, prepararBancos, validarManual, restaurarManual, comoOpciones } from '../bancos/bancos.mjs';
@@ -43,9 +44,9 @@ export function crearBancos({ root, storage, fetch: f, ahora = () => new Date(),
       : b.origen === 'api' ? '<span class="badge api">Actualizada</span>'
         : estado === 'cargando' && !api ? '<span class="badge none">Buscando…</span>' : '<span class="badge none">Sin dato al día</span>';
     let fuenteTxt;
-    if (b.origen === 'manual') fuenteTxt = `La cargaste vos el ${cuando(b.fecha)} (${hace(b.edadMin)}).${b.revisar ? ' Pasó más de un día: revisala.' : ''}${b.apiAlDia ? ` CriptoYa ahora tiene un dato al día: compra ${precio(b.apiAlDia.compra)} / venta ${precio(b.apiAlDia.venta)}.` : ''}`;
-    else if (b.origen === 'api') fuenteTxt = `CriptoYa · dato del ${cuando(b.fecha)} (${hace(b.edadMin)}).`;
-    else if (b.apiViejo) fuenteTxt = `No hay dato al día: el último que tiene CriptoYa es del ${b.apiViejo.fecha.slice(8, 10)}/${b.apiViejo.fecha.slice(5, 7)}/${b.apiViejo.fecha.slice(0, 4)} (compra ${precio(b.apiViejo.compra)} / venta ${precio(b.apiViejo.venta)}). No se usa.${esManual ? ' Cargala a mano.' : ''}`;
+    if (b.origen === 'manual') fuenteTxt = `La cargaste vos el ${cuando(b.fecha)} (${hace(b.edadMin)}).${b.revisar ? ' Pasó más de un día: revisala.' : ''}${b.apiAlDia ? ` ${esc(b.apiAlDia.fuente)} ahora tiene un dato al día: compra ${precio(b.apiAlDia.compra)} / venta ${precio(b.apiAlDia.venta)}.` : ''}`;
+    else if (b.origen === 'api') fuenteTxt = `${b.fuente} · dato del ${cuando(b.fecha)} (${hace(b.edadMin)}).`;
+    else if (b.apiViejo) fuenteTxt = `No hay dato al día: el último que tiene ${b.apiViejo.fuente} es del ${b.apiViejo.fecha.slice(8, 10)}/${b.apiViejo.fecha.slice(5, 7)}/${b.apiViejo.fecha.slice(0, 4)} (compra ${precio(b.apiViejo.compra)} / venta ${precio(b.apiViejo.venta)}). No se usa.${esManual ? ' Cargala a mano.' : ''}`;
     else fuenteTxt = estado === 'cargando' && !api ? 'Trayendo la cotización…' : esManual ? 'Cargala a mano: el banco no publica su cotización de forma que la app la pueda leer.' : 'Sin dato.';
     const problemas = b.motivos.filter((m) => !m.startsWith('el último dato automático')).map((m) => `<p class="problem">${esc(m)}</p>`).join('');
     const valores = esManual
@@ -69,9 +70,13 @@ export function crearBancos({ root, storage, fetch: f, ahora = () => new Date(),
     if (!forzar && act && root.contains(act) && act.tagName === 'INPUT') { pendiente = true; return; }
     pendiente = false;
     const lista = filas();
+    // Arriba: los que tienen precio (al día o a mano) y los que se cargan a mano; abajo, plegados, los que no tienen dato al día
+    const arriba = lista.filter((b) => b.origen !== 'ninguno' || MANUALES.includes(b.id) || (estado === 'cargando' && !api));
+    const abajo = lista.filter((b) => !arriba.includes(b));
     root.innerHTML = `<div class="bancos-head"><h3>Dólar oficial en bancos</h3>
-        <p class="hint">Compra = lo que te paga el banco por cada dólar; venta = lo que pagás. Nación viene de CriptoYa. Galicia y Macro no se pueden traer al día (CriptoYa tiene su último dato del 19/12/2025; Galicia sólo la muestra en el homebanking y su app): Galicia la cargás vos, acá o en el chat («galicia 1535»).</p></div>
-      <div class="cards bancos-cards">${lista.map(tarjeta).join('')}</div>
+        <p class="hint">Compra = lo que te paga el banco por cada dólar; venta = lo que pagás. Vienen de CriptoYa y Comparadolar (de cada banco, el dato más nuevo). Galicia, Santander, BBVA y Macro no publican su cotización fuera del homebanking: ninguna fuente la tiene al día. Galicia la cargás vos, acá o en el chat («galicia 1535»).</p></div>
+      <div class="cards bancos-cards">${arriba.map(tarjeta).join('')}</div>
+      ${abajo.length ? `<details class="bancos-viejos" data-testid="bancos-viejos"><summary>Sin dato al día (${abajo.length}): ${esc(abajo.map((b) => b.nombre).join(', '))}</summary><div class="cards bancos-cards">${abajo.map(tarjeta).join('')}</div></details>` : ''}
       <p class="hint" id="bancos-estado" role="status">${esc([error, api?.aviso ?? '', nota].filter(Boolean).join(' '))}</p>`;
   }
 

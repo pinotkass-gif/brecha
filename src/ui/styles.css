@@ -645,6 +645,9 @@ html[data-plataforma="celular"] .opc-item .btn { grid-column: 2; grid-row: 1 / s
 .bancos-head .hint { margin-bottom: 8px; }
 .cards.bancos-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .banco .fuente { min-height: 3em; }
+.bancos-viejos { margin-top: 12px; }
+.bancos-viejos > summary { cursor: pointer; color: var(--muted, inherit); padding: 6px 0; }
+.bancos-viejos > .cards { margin-top: 8px; }
 .banco-valor { font-size: 16px; color: var(--text); }
 .banco-manual { display: flex; flex-direction: column; gap: 6px; }
 .opc-item.sin-dato { opacity: 0.85; }

@@ -47,6 +47,7 @@ export function calcularOperacion(op) {
   const dif = real === null ? null : ganancia.minus(real); // > 0: ganó menos de lo calculado (un costo que no contamos)
   return {
     usd, usdt, cobrado, ganancia, gananciaPct: ganancia.div(pesos).times(HUNDRED),
+    porDolar: ganancia.div(usd), // pesos ganados por cada dólar movido (17/12/2026)
     real, realPct: real === null ? null : real.div(pesos).times(HUNDRED),
     dif, difPct: dif === null ? null : dif.div(pesos).times(HUNDRED),
     // La diferencia dicha de otras formas, para encontrar qué costo fue
@@ -163,21 +164,23 @@ export function porDia(lista) {
   const dias = new Map();
   for (const o of lista) {
     const x = calcularOperacion(o);
-    const d = dias.get(o.dia) ?? { dia: o.dia, ops: [], pesos: ZERO, calculada: ZERO, ganancia: ZERO, corregidas: 0 };
+    const d = dias.get(o.dia) ?? { dia: o.dia, ops: [], pesos: ZERO, usd: ZERO, calculada: ZERO, ganancia: ZERO, corregidas: 0 };
     d.ops.push({ op: o, calc: x });
     d.pesos = d.pesos.plus(toDec(o.pesos));
+    d.usd = d.usd.plus(x.usd);
     d.calculada = d.calculada.plus(x.ganancia);
     d.ganancia = d.ganancia.plus(x.real ?? x.ganancia);
     if (x.real !== null) d.corregidas += 1;
     dias.set(o.dia, d);
   }
   return [...dias.values()].sort((a, b) => b.dia.localeCompare(a.dia))
-    .map((d) => ({ ...d, n: d.ops.length, gananciaPct: d.ganancia.div(d.pesos).times(HUNDRED) }));
+    .map((d) => ({ ...d, n: d.ops.length, gananciaPct: d.ganancia.div(d.pesos).times(HUNDRED), porDolar: d.ganancia.div(d.usd) }));
 }
 
 /** Totales de todo lo anotado. */
 export function totales(lista) {
   const ds = porDia(lista);
   const ganancia = ds.reduce((a, d) => a.plus(d.ganancia), ZERO);
-  return { n: lista.length, dias: ds.length, ganancia, calculada: ds.reduce((a, d) => a.plus(d.calculada), ZERO), corregidas: ds.reduce((a, d) => a + d.corregidas, 0) };
+  const usd = ds.reduce((a, d) => a.plus(d.usd), ZERO);
+  return { n: lista.length, dias: ds.length, ganancia, usd, porDolar: usd.gt(0) ? ganancia.div(usd) : null, calculada: ds.reduce((a, d) => a.plus(d.calculada), ZERO), corregidas: ds.reduce((a, d) => a + d.corregidas, 0) };
 }

@@ -75,9 +75,9 @@ export function responderGalicia(c, bancos) {
       frases.push(`Galicia: venta ${pesos(g.venta)}${g.compra ? ` y compra ${pesos(g.compra)}` : ''}, la cargaste vos a las ${HORA.format(new Date(g.fecha))}${g.revisar ? ' (hace más de un día: revisala)' : ''}.`);
       const f = frenteAlOficial(g);
       if (f) frases.push(f);
-    } else if (g?.origen === 'api') frases.push(`Galicia: venta ${pesos(g.venta)}${g.compra ? ` y compra ${pesos(g.compra)}` : ''} (CriptoYa).`);
+    } else if (g?.origen === 'api') frases.push(`Galicia: venta ${pesos(g.venta)}${g.compra ? ` y compra ${pesos(g.compra)}` : ''} (${g.fuente ?? 'CriptoYa'}).`);
     else frases.push(`Todavía no cargaste Galicia. Galicia sólo la muestra en el homebanking o en su app: mirala ahí y escribime, por ejemplo, «galicia 1535».`);
-    if (bna?.origen === 'api') frases.push(`De referencia, Nación: compra ${pesos(bna.compra)} y venta ${pesos(bna.venta)} (CriptoYa).`);
+    if (bna?.origen === 'api') frases.push(`De referencia, Nación: compra ${pesos(bna.compra)} y venta ${pesos(bna.venta)} (${bna.fuente ?? 'CriptoYa'}).`);
     return { ...base, ok: true, frases, accion: g?.usarCompra ? { tipo: 'galicia' } : null };
   }
   const r = bancos.guardarManual('galicia', { compra: c.compra, venta: c.venta });

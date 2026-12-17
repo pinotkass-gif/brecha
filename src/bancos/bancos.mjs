@@ -4,12 +4,37 @@
 // Revisado el 10/11/2026: Nación (bna) viene al día; Galicia y Macro traen un dato del 19/12/2025 (no se actualizan) y
 // los bancos no publican su cotización de forma que el navegador la pueda leer → Galicia se carga a mano.
 // Un dato viejo nunca se usa como si fuera de hoy: se muestra con su fecha y queda fuera de las cuentas.
+// 17/12/2026 (pedido: "fijate otras api si no es dolarhoy o criptoya que sea otra que tenga todos los bancos"): se suma
+// Comparadolar GET https://api.comparadolar.ar/usd (CORS abierto; [{ slug, ask, bid, isBank, usdType, lastSeenAt }]) y
+// se muestran todos los bancos. Para cada banco se toma el dato más nuevo de las dos fuentes. Revisado ese día: al día
+// en alguna de las dos están Nación, Provincia, Ciudad, ICBC, Supervielle, Hipotecario, Comafi, Columbia, Mariva,
+// Bancor, Santa Cruz, del Sol, Masventas, Brubank, Ualá y Cocos; Galicia, Santander, BBVA, Macro y Patagonia NO están
+// al día en ninguna (sólo los muestran en su homebanking).
 import { validarCotizacionesExchanges } from '../exchanges/criptoya.mjs';
 import { parseNumberAR } from '../engine/format.mjs';
 import { toDec, plain, ONE, HUNDRED } from '../engine/decimal.mjs';
 
 export const URL_BANCOS = 'https://criptoya.com/api/bancostodos';
-export const BANCOS = { galicia: 'Banco Galicia', bna: 'Banco Nación', macro: 'Banco Macro' };
+export const URL_COMPARADOLAR = 'https://api.comparadolar.ar/usd';
+/** Todos los bancos, en el orden en que se muestran (los tres de siempre primero). */
+export const BANCOS = {
+  bna: 'Banco Nación', galicia: 'Banco Galicia', macro: 'Banco Macro', provincia: 'Banco Provincia', ciudad: 'Banco Ciudad',
+  santander: 'Santander', bbva: 'BBVA', icbc: 'ICBC', supervielle: 'Supervielle', hipotecario: 'Banco Hipotecario',
+  patagonia: 'Banco Patagonia', comafi: 'Banco Comafi', columbia: 'Banco Columbia', mariva: 'Banco Mariva', bancor: 'Bancor',
+  santacruz: 'Banco Santa Cruz', delsol: 'Banco del Sol', masventas: 'Banco Masventas', bica: 'Banco BICA',
+  brubank: 'Brubank', uala: 'Ualá', cocos: 'Cocos',
+};
+/** Nombres de CriptoYa que no coinciden con los de acá. */
+const ALIAS_CRIPTOYA = { bapro: 'provincia' };
+/** slug de Comparadolar → id de acá (sólo bancos con el dólar oficial). */
+const SLUG_COMPARADOLAR = {
+  'banco-nacion': 'bna', 'banco-galicia': 'galicia', 'banco-macro': 'macro', 'banco-provincia': 'provincia', 'banco-ciudad': 'ciudad',
+  'banco-santander': 'santander', santander: 'santander', 'banco-bbva': 'bbva', bbva: 'bbva', icbc: 'icbc', 'banco-supervielle': 'supervielle',
+  'banco-hipotecario': 'hipotecario', 'banco-patagonia': 'patagonia', 'banco-comafi': 'comafi', 'banco-columbia': 'columbia',
+  'banco-mariva': 'mariva', bancor: 'bancor', 'banco-santa-cruz': 'santacruz', 'banco-del-sol': 'delsol', 'banco-masventas': 'masventas',
+  'banco-bica': 'bica', 'brubank-ultra': 'brubank', brubank: 'brubank', uala: 'uala', 'cocos-bank': 'cocos',
+};
+export const FUENTES = ['CriptoYa', 'Comparadolar'];
 /** Bancos que se pueden cargar a mano (pedido: sólo Galicia). */
 export const MANUALES = ['galicia'];
 export const COPIA_MINUTOS = 15;
@@ -24,13 +49,44 @@ const KEY_COPIA = 'brecha.bancos.copia.v1';
 export const KEY_MANUAL = 'brecha.bancos.manual.v1';
 const MAX_PRECIO = 1e9;
 
-/** Respuesta de CriptoYa → sólo los bancos pedidos, validados. */
+/** Respuesta de CriptoYa (o la copia guardada, que tiene su forma y la fuente de cada banco) → bancos validados. */
 export function validarBancos(json) {
-  const v = validarCotizacionesExchanges(json, 'ARS');
-  if (!v.ok) return { ok: false, error: v.error.replace('exchanges', 'bancos') };
-  const filas = v.filas.filter((f) => Object.hasOwn(BANCOS, f.id));
-  if (!filas.length) return { ok: false, error: 'CriptoYa no trajo Galicia, Nación ni Macro.' };
+  if (!json || typeof json !== 'object' || Array.isArray(json)) return { ok: false, error: 'CriptoYa no devolvió la lista de bancos.' };
+  const renombrado = {};
+  for (const [k, x] of Object.entries(json)) {
+    const id = ALIAS_CRIPTOYA[k] ?? k;
+    if (Object.hasOwn(BANCOS, id) && !Object.hasOwn(renombrado, id)) renombrado[id] = x;
+  }
+  const v = validarCotizacionesExchanges(renombrado, 'ARS');
+  if (!v.ok) return { ok: false, error: 'CriptoYa no trajo ningún banco con precio.' };
+  const filas = v.filas.map((f) => ({ ...f, fuente: FUENTES.includes(renombrado[f.id]?.fuente) ? renombrado[f.id].fuente : 'CriptoYa' }));
   return { ok: true, filas };
+}
+
+/** Respuesta de Comparadolar → bancos validados, en la misma forma que los de CriptoYa. */
+export function validarComparadolar(json) {
+  if (!Array.isArray(json)) return { ok: false, error: 'Comparadolar no devolvió la lista de bancos.' };
+  const forma = {};
+  for (const x of json.slice(0, 200)) {
+    if (!x || typeof x !== 'object' || typeof x.slug !== 'string') continue;
+    const id = SLUG_COMPARADOLAR[x.slug];
+    if (!id || (x.usdType ?? 'Oficial') !== 'Oficial' || Object.hasOwn(forma, id)) continue;
+    const t = Date.parse(typeof x.lastSeenAt === 'string' ? x.lastSeenAt : '');
+    const n = (p) => (typeof p === 'number' && Number.isFinite(p) ? Math.round(p * 100) / 100 : null);
+    forma[id] = { ask: n(x.ask), totalAsk: n(x.ask), bid: n(x.bid), totalBid: n(x.bid), time: Number.isFinite(t) ? Math.floor(t / 1000) : null, fuente: 'Comparadolar' };
+  }
+  const v = validarBancos(forma);
+  return v.ok ? v : { ok: false, error: 'Comparadolar no trajo ningún banco con precio.' };
+}
+
+/** Junta las dos fuentes: por banco, el dato más nuevo (a igual hora, CriptoYa). */
+export function juntarBancos(...listas) {
+  const out = new Map();
+  for (const lista of listas) for (const f of lista ?? []) {
+    const ya = out.get(f.id);
+    if (!ya || (f.time ?? 0) > (ya.time ?? 0)) out.set(f.id, f);
+  }
+  return Object.keys(BANCOS).filter((id) => out.has(id)).map((id) => out.get(id));
 }
 
 /* ---------- Carga a mano ---------- */
@@ -84,7 +140,7 @@ export function prepararBancos({ api = null, apiAt = null, manual = {}, ahora, r
     const aFecha = a?.time ? new Date(a.time * 1000).toISOString() : null;
     const aEdadH = aFecha ? (t - Date.parse(aFecha)) / 3600e3 : null;
     const aAlDia = a && a.ask && aEdadH !== null && aEdadH <= VIEJO_HORAS && aEdadH >= -0.1;
-    const datoApi = a ? { compra: a.bid ? toDec(a.bid) : null, venta: a.ask ? toDec(a.ask) : null, fecha: aFecha } : null;
+    const datoApi = a ? { compra: a.bid ? toDec(a.bid) : null, venta: a.ask ? toDec(a.ask) : null, fecha: aFecha, fuente: a.fuente ?? 'CriptoYa' } : null;
     const m = manual?.[id];
     const motivos = [];
     let fila;
@@ -102,7 +158,7 @@ export function prepararBancos({ api = null, apiAt = null, manual = {}, ahora, r
     const raroV = fila.venta && lejos(fila.venta, ref.venta);
     const raroC = fila.compra && lejos(fila.compra, ref.compra);
     return {
-      ...fila, p2p: false, motivos,
+      ...fila, fuente: fila.origen === 'api' ? datoApi.fuente : null, p2p: false, motivos,
       usarCompra: !!fila.venta && !raroV, // comprar dólares en el banco = su venta
       usarVenta: !!fila.compra && !raroC, // vender dólares al banco = su compra
       apiViejo: a && !aAlDia ? datoApi : null,
@@ -149,20 +205,27 @@ export function crearFuenteBancos({ fetch: f = globalThis.fetch?.bind(globalThis
     ultima = t;
     const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
-    try {
-      const r = await f(URL_BANCOS, { signal: ctrl?.signal, headers: { Accept: 'application/json' } });
-      if (r.status === 429) throw new Error('CriptoYa pidió esperar');
-      if (!r.ok) throw new Error(`CriptoYa respondió ${r.status}`);
-      const json = await r.json();
-      const v = validarBancos(json);
+    const traer = async (url, nombre, validar) => {
+      const r = await f(url, { signal: ctrl?.signal, headers: { Accept: 'application/json' } });
+      if (r.status === 429) throw new Error(`${nombre} pidió esperar`);
+      if (!r.ok) throw new Error(`${nombre} respondió ${r.status}`);
+      const v = validar(await r.json());
       if (!v.ok) throw new Error(v.error);
+      return v.filas;
+    };
+    try {
+      // Las dos a la vez; si una falla, alcanza con la otra (y se avisa)
+      const [cy, cd] = await Promise.allSettled([traer(URL_BANCOS, 'CriptoYa', validarBancos), traer(URL_COMPARADOLAR, 'Comparadolar', validarComparadolar)]);
+      if (cy.status === 'rejected' && cd.status === 'rejected') throw cy.reason;
+      const filas = juntarBancos(cy.status === 'fulfilled' ? cy.value : [], cd.status === 'fulfilled' ? cd.value : []);
       const at = new Date(t).toISOString();
-      mem = { at, filas: v.filas };
-      // Se guarda sólo lo de los tres bancos, en el formato de CriptoYa (se revalida al leerlo)
-      storage.trySet(KEY_COPIA, { at, json: Object.fromEntries(v.filas.map((x) => [x.id, { ask: num(x.ask), totalAsk: num(x.totalAsk), bid: num(x.bid), totalBid: num(x.totalBid), time: x.time }])) });
-      return { ok: true, ...mem, origen: 'red' };
+      mem = { at, filas };
+      // Se guarda en el formato de CriptoYa, con la fuente de cada banco (se revalida al leerlo)
+      storage.trySet(KEY_COPIA, { at, json: Object.fromEntries(filas.map((x) => [x.id, { ask: num(x.ask), totalAsk: num(x.totalAsk), bid: num(x.bid), totalBid: num(x.totalBid), time: x.time, fuente: x.fuente }])) });
+      const caida = [cy, cd].map((x, i) => (x.status === 'rejected' ? FUENTES[i] : null)).filter(Boolean);
+      return { ok: true, ...mem, origen: 'red', ...(caida.length ? { aviso: `${caida[0]} no respondió: muestro lo de ${caida[0] === 'CriptoYa' ? 'Comparadolar' : 'CriptoYa'}.` } : {}) };
     } catch (e) {
-      const msg = e?.name === 'AbortError' ? 'CriptoYa no respondió' : e instanceof TypeError ? 'sin conexión o CriptoYa cortó por demasiadas consultas seguidas' : e?.message || 'sin conexión';
+      const msg = e?.name === 'AbortError' ? 'las fuentes no respondieron' : e instanceof TypeError ? 'sin conexión o las fuentes cortaron por demasiadas consultas seguidas' : e?.message || 'sin conexión';
       if (mem) return { ok: true, ...mem, origen: 'copia', aviso: `No pude actualizar los bancos (${msg}): muestro lo guardado.` };
       return { ok: false, error: `No pude traer las cotizaciones de los bancos (${msg}).` };
     } finally {

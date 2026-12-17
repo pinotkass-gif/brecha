@@ -1678,7 +1678,7 @@ function herramientasParaClaude() {
       run() {
         const a = operaciones.aprendizaje();
         return {
-          dias: operaciones.porDia().slice(0, 14).map((d) => ({ dia: d.dia, vueltas: d.n, pesos: n(d.pesos), ganancia: n(d.ganancia), ganancia_pct: n(d.gananciaPct), corregidas: d.corregidas,
+          dias: operaciones.porDia().slice(0, 14).map((d) => ({ dia: d.dia, vueltas: d.n, pesos: n(d.pesos), ganancia: n(d.ganancia), ganancia_pct: n(d.gananciaPct), dolares_movidos: n(d.usd), pesos_por_dolar: n(d.porDolar), corregidas: d.corregidas,
             operaciones: d.ops.map(({ op, calc }) => ({ id: op.id, pesos: Number(op.pesos), precio_dolar: Number(op.billete), pct_usdt: Number(op.pct), precio_venta_usdt: Number(op.venta), donde: op.donde || null, ganancia_calculada: n(calc.ganancia), ganancia_real: calc.real === null ? null : n(calc.real), motivo: op.motivo || null })) })),
           aprendido: a.n ? { operaciones_corregidas: a.n, costo_promedio_pct: n(a.costoPct), motivos: a.motivos.map((m) => ({ motivo: m.motivo, veces: m.veces, pesos: n(m.pesos) })) } : null,
         };
