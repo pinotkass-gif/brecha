@@ -53,6 +53,14 @@ let bancos = null;
 let inicio = null;
 let operaciones = null;
 let vigia = null;
+/** Pesos ganados (o perdidos) por cada dólar movido, con las cotizaciones del cálculo (pedido 17/12/2026: "si moves
+ * 1000 dólares y ganaste 4000 pesos son 4 pesos por dólar"). Dólares movidos = los que compraste. */
+function porDolar(x, nivel, clase, unidad) {
+  if (!x.cantidadOrigen?.gt?.(0) || unidad === 'ARS') return '';
+  const v = x.resultadoNeto.div(x.cantidadOrigen);
+  return `<p class="roi" data-testid="por-dolar">Por cada ${esc(unidad)} que moviste: ${nivel === 'incompleto' ? 'como máximo ' : nivel === 'estimado' ? '≈ ' : ''}<strong class="${clase}">${formatARSSigned(v)}</strong> <span class="unit">(${formatNumberAR(x.cantidadOrigen, { decimals: 2 })} ${esc(unidad)} movidos)</span></p>`;
+}
+
 /** La operativa que muestra la calculadora (para «Anotar como hecha»), o null. */
 let ultimaOperativa = null;
 const KEY_TEMA = 'brecha.tema.v1';
@@ -795,6 +803,7 @@ function renderResultado(r, entrada) {
       <p class="res-title"><span aria-hidden="true">${tit.i}</span> ${tit.t}</p>
       <p class="big" data-testid="resultado-neto">${prefijoResultado(nivel)}${formatARSSigned(x.resultadoNeto)}</p>
       <p class="roi">${enOperativa ? `Sobre ${formatARS(x.inversionTotal)} que pusiste` : 'Resultado de caja'} · ROI neto ${nivel === 'incompleto' ? 'como máximo ' : ''}<strong class="${c}" data-testid="roi">${formatPct(x.roiPct)}</strong></p>
+      ${porDolar(x, nivel, c, enOperativa ? 'USD' : uo)}
       ${enOperativa ? `<p class="hint" data-testid="no-perder">Para no perder, cada USDT lo tenés que vender a más de ${formatARS(x.equilibrioVenta)}.</p>` : ''}
       ${conAprendido}
     </div>
@@ -1852,9 +1861,10 @@ function bindTeclado() {
 function bindBarra() {
   if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver((entradas) => {
-      for (const e of entradas) visibles[e.target.id] = e.isIntersecting;
+      // Visible si se ve el 15 % de la caja o, si la caja es muy alta (celular), al menos 150 px de ella
+      for (const e of entradas) visibles[e.target.id] = e.isIntersecting && (e.intersectionRatio >= 0.15 || e.intersectionRect.height >= 150);
       actualizarBarra();
-    }, { threshold: 0.15 });
+    }, { threshold: [0, 0.05, 0.1, 0.15, 0.25, 0.5] });
     obs.observe($('#resultado'));
     obs.observe($('#ruta-resultado'));
   }
