@@ -1,28 +1,28 @@
 {
  "version": 1,
- "generado": "2026-12-18T22:59:02.502Z",
- "dia": "2026-12-18",
+ "generado": "2026-12-19T22:27:52.513Z",
+ "dia": "2026-12-19",
  "momento": "tarde",
  "dolares": {
   "oficial": {
    "compra": 1600,
    "venta": 1650,
-   "fecha": "2026-12-18T18:50:00.000Z"
+   "fecha": "2026-12-18T18:55:00.000Z"
   },
   "blue": {
    "compra": 1670,
    "venta": 1690,
-   "fecha": "2026-12-18T21:48:00.000Z"
+   "fecha": "2026-12-19T21:05:00.000Z"
   },
   "bolsa": {
    "compra": 1655.5,
    "venta": 1661.3,
-   "fecha": "2026-12-18T21:48:00.000Z"
+   "fecha": "2026-12-19T21:05:00.000Z"
   },
   "contadoconliqui": {
    "compra": 1746.3,
    "venta": 1748.2,
-   "fecha": "2026-12-18T21:48:00.000Z"
+   "fecha": "2026-12-19T21:05:00.000Z"
   },
   "mayorista": {
    "compra": 1616,
@@ -30,53 +30,53 @@
    "fecha": "2026-12-18T15:31:00.000Z"
   },
   "cripto": {
-   "compra": 1740.11,
-   "venta": 1745.52,
-   "fecha": "2026-12-18T21:48:00.000Z"
+   "compra": 1743.1,
+   "venta": 1747.91,
+   "fecha": "2026-12-19T21:05:00.000Z"
   },
   "tarjeta": {
    "compra": 2080,
    "venta": 2145,
-   "fecha": "2026-12-18T18:50:00.000Z"
+   "fecha": "2026-12-18T18:55:00.000Z"
   }
  },
  "p2p": {
   "mejor": {
    "id": "bybitp2p",
    "nombre": "Bybit P2P",
-   "precio": 1743
+   "precio": 1761
   },
   "top": [
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1743
-   },
-   {
-    "id": "okexp2p",
-    "nombre": "OKX P2P",
-    "precio": 1739.01
-   },
-   {
-    "id": "bingxp2p",
-    "nombre": "BingX P2P",
-    "precio": 1738.31
+    "precio": 1761
    },
    {
     "id": "bitgetp2p",
     "nombre": "Bitget P2P",
-    "precio": 1738.27
+    "precio": 1747.75
    },
    {
     "id": "binancep2p",
     "nombre": "Binance P2P",
-    "precio": 1738.2
+    "precio": 1745.76
+   },
+   {
+    "id": "bingxp2p",
+    "nombre": "BingX P2P",
+    "precio": 1745.65
+   },
+   {
+    "id": "okexp2p",
+    "nombre": "OKX P2P",
+    "precio": 1743.5
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1738.2
+   "precio": 1745.76
   }
  },
  "brechas": [
@@ -85,8 +85,8 @@
    "nombre": "Blue",
    "precio": 1690,
    "pct": 2.42,
-   "pctSemana": 0.91,
-   "cambio": 1.51,
+   "pctSemana": 1.51,
+   "cambio": 0.91,
    "nota": "venta del blue contra venta del oficial"
   },
   {
@@ -94,8 +94,8 @@
    "nombre": "MEP",
    "precio": 1661.3,
    "pct": 0.68,
-   "pctSemana": 0.25,
-   "cambio": 0.43,
+   "pctSemana": 0.63,
+   "cambio": 0.05,
    "nota": "venta del MEP contra venta del oficial"
   },
   {
@@ -103,17 +103,17 @@
    "nombre": "CCL",
    "precio": 1748.2,
    "pct": 5.95,
-   "pctSemana": 6.12,
-   "cambio": -0.17,
+   "pctSemana": 6.42,
+   "cambio": -0.47,
    "nota": "venta del CCL contra venta del oficial"
   },
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1740.11,
-   "pct": 5.46,
-   "pctSemana": 5.48,
-   "cambio": -0.02,
+   "precio": 1743.1,
+   "pct": 5.64,
+   "pctSemana": 6.01,
+   "cambio": -0.37,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
@@ -152,10 +152,10 @@
   }
  },
  "riesgo": {
-  "valor": 816,
-  "fecha": "2026-12-17",
+  "valor": 805,
+  "fecha": "2026-12-18",
   "semana": 940,
-  "cambioSemana": -124,
+  "cambioSemana": -135,
   "max30": 1094
  },
  "inflacion": {
@@ -168,21 +168,21 @@
    "id": "blue",
    "titulo": "Brecha blue",
    "nivel": "amarillo",
-   "texto": "El blue está +2,42 % arriba del oficial (hace una semana +0,91 %).",
+   "texto": "El blue está +2,42 % arriba del oficial (hace una semana +1,51 %).",
    "regla": "Brecha blue: menos de 1,5 % tranquilo, desde 3 % presión."
   },
   {
    "id": "ccl",
    "titulo": "Brecha CCL",
    "nivel": "amarillo",
-   "texto": "El CCL está +5,95 % arriba del oficial (hace una semana +6,12 %).",
+   "texto": "El CCL está +5,95 % arriba del oficial (hace una semana +6,42 %).",
    "regla": "Brecha CCL (dólar para sacar afuera): menos de 3 % tranquilo, desde 8 % presión."
   },
   {
    "id": "riesgo",
    "titulo": "Riesgo país",
    "nivel": "amarillo",
-   "texto": "816 puntos (hace una semana 940); el máximo del último mes fue 1.094.",
+   "texto": "805 puntos (hace una semana 940); el máximo del último mes fue 1.094.",
    "regla": "Riesgo país: menos de 800 tranquilo, desde 1.000 presión; si sube más de 10 % en una semana, al menos amarillo."
   },
   {
@@ -215,22 +215,15 @@
  },
  "vuelta": {
   "oficial": 1650,
-  "mejorVenta": 1743,
+  "mejorVenta": 1761,
   "donde": "Bybit P2P",
-  "pctBruto": 5.64
+  "pctBruto": 6.73
  },
  "errores": [],
  "automatico": true,
  "lectura": null,
  "lecturaError": "pedile a Claude «reporte diario» en el chat",
  "agenda": [
-  {
-   "fecha": "2026-12-18",
-   "evento": "Vence el medio aguinaldo (segunda cuota)",
-   "porque": "Entran pesos extra al bolsillo de la gente: históricamente sube la demanda de dólares, sobre todo con las vacaciones.",
-   "tipo": "fija",
-   "fuente": null
-  },
   {
    "fecha": "2026-12-25",
    "evento": "Feriado: Navidad",
@@ -243,6 +236,13 @@
    "evento": "Feriado: Año nuevo",
    "porque": "Los bancos no abren: no se puede comprar dólar oficial ese día (el cripto y el P2P sí operan).",
    "tipo": "feriado",
+   "fuente": null
+  },
+  {
+   "fecha": "2027-01-09",
+   "evento": "Pago de bonos Bonares y Globales (capital e intereses)",
+   "porque": "El Tesoro necesita dólares para pagar: se mira si los tiene sin tocar reservas y qué hacen los bonistas con lo que cobran.",
+   "tipo": "fija",
    "fuente": null
   }
  ]
