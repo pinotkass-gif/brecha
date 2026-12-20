@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generado": "2026-12-19T22:27:52.513Z",
- "dia": "2026-12-19",
+ "generado": "2026-12-20T22:40:08.101Z",
+ "dia": "2026-12-20",
  "momento": "tarde",
  "dolares": {
   "oficial": {
@@ -12,17 +12,17 @@
   "blue": {
    "compra": 1670,
    "venta": 1690,
-   "fecha": "2026-12-19T21:05:00.000Z"
+   "fecha": "2026-12-20T21:23:00.000Z"
   },
   "bolsa": {
    "compra": 1655.5,
    "venta": 1661.3,
-   "fecha": "2026-12-19T21:05:00.000Z"
+   "fecha": "2026-12-20T21:23:00.000Z"
   },
   "contadoconliqui": {
    "compra": 1746.3,
    "venta": 1748.2,
-   "fecha": "2026-12-19T21:05:00.000Z"
+   "fecha": "2026-12-20T21:23:00.000Z"
   },
   "mayorista": {
    "compra": 1616,
@@ -30,9 +30,9 @@
    "fecha": "2026-12-18T15:31:00.000Z"
   },
   "cripto": {
-   "compra": 1743.1,
-   "venta": 1747.91,
-   "fecha": "2026-12-19T21:05:00.000Z"
+   "compra": 1745.06,
+   "venta": 1748.64,
+   "fecha": "2026-12-20T21:23:00.000Z"
   },
   "tarjeta": {
    "compra": 2080,
@@ -44,39 +44,39 @@
   "mejor": {
    "id": "bybitp2p",
    "nombre": "Bybit P2P",
-   "precio": 1761
+   "precio": 1755.5
   },
   "top": [
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1761
-   },
-   {
-    "id": "bitgetp2p",
-    "nombre": "Bitget P2P",
-    "precio": 1747.75
-   },
-   {
-    "id": "binancep2p",
-    "nombre": "Binance P2P",
-    "precio": 1745.76
+    "precio": 1755.5
    },
    {
     "id": "bingxp2p",
     "nombre": "BingX P2P",
-    "precio": 1745.65
+    "precio": 1753.5
    },
    {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1743.5
+    "precio": 1752.97
+   },
+   {
+    "id": "bitgetp2p",
+    "nombre": "Bitget P2P",
+    "precio": 1752.26
+   },
+   {
+    "id": "binancep2p",
+    "nombre": "Binance P2P",
+    "precio": 1751
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1745.76
+   "precio": 1751
   }
  },
  "brechas": [
@@ -110,10 +110,10 @@
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1743.1,
-   "pct": 5.64,
-   "pctSemana": 6.01,
-   "cambio": -0.37,
+   "precio": 1745.06,
+   "pct": 5.76,
+   "pctSemana": 5.94,
+   "cambio": -0.18,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
@@ -215,9 +215,9 @@
  },
  "vuelta": {
   "oficial": 1650,
-  "mejorVenta": 1761,
+  "mejorVenta": 1755.5,
   "donde": "Bybit P2P",
-  "pctBruto": 6.73
+  "pctBruto": 6.39
  },
  "errores": [],
  "automatico": true,
