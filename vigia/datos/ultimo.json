@@ -1,28 +1,28 @@
 {
  "version": 1,
- "generado": "2026-12-25T12:28:17.080Z",
+ "generado": "2026-12-25T19:28:15.820Z",
  "dia": "2026-12-25",
- "momento": "manana",
+ "momento": "tarde",
  "dolares": {
   "oficial": {
    "compra": 1605,
    "venta": 1655,
-   "fecha": "2026-12-24T18:55:00.000Z"
+   "fecha": "2026-12-24T16:05:00.000Z"
   },
   "blue": {
    "compra": 1685,
    "venta": 1705,
-   "fecha": "2026-12-25T12:05:00.000Z"
+   "fecha": "2026-12-25T19:02:00.000Z"
   },
   "bolsa": {
    "compra": 1597,
    "venta": 1928.8,
-   "fecha": "2026-12-25T12:05:00.000Z"
+   "fecha": "2026-12-25T19:02:00.000Z"
   },
   "contadoconliqui": {
    "compra": 1748.8,
    "venta": 1751.3,
-   "fecha": "2026-12-25T12:05:00.000Z"
+   "fecha": "2026-12-25T19:02:00.000Z"
   },
   "mayorista": {
    "compra": 1620,
@@ -32,51 +32,51 @@
   "cripto": {
    "compra": 1744.32,
    "venta": 1749.86,
-   "fecha": "2026-12-25T12:05:00.000Z"
+   "fecha": "2026-12-25T19:02:00.000Z"
   },
   "tarjeta": {
    "compra": 2086.5,
    "venta": 2151.5,
-   "fecha": "2026-12-24T18:55:00.000Z"
+   "fecha": "2026-12-24T16:05:00.000Z"
   }
  },
  "p2p": {
   "mejor": {
-   "id": "bingxp2p",
-   "nombre": "BingX P2P",
-   "precio": 1758
+   "id": "bybitp2p",
+   "nombre": "Bybit P2P",
+   "precio": 1806.1
   },
   "top": [
    {
-    "id": "bingxp2p",
-    "nombre": "BingX P2P",
-    "precio": 1758
-   },
-   {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1755
+    "precio": 1806.1
    },
    {
     "id": "bitgetp2p",
     "nombre": "Bitget P2P",
-    "precio": 1754.61
+    "precio": 1762.32
    },
    {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1752.5
+    "precio": 1761.49
+   },
+   {
+    "id": "bingxp2p",
+    "nombre": "BingX P2P",
+    "precio": 1759
    },
    {
     "id": "binancep2p",
     "nombre": "Binance P2P",
-    "precio": 1749.24
+    "precio": 1757.81
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1749.24
+   "precio": 1757.81
   }
  },
  "brechas": [
@@ -215,9 +215,9 @@
  },
  "vuelta": {
   "oficial": 1655,
-  "mejorVenta": 1758,
-  "donde": "BingX P2P",
-  "pctBruto": 6.22
+  "mejorVenta": 1806.1,
+  "donde": "Bybit P2P",
+  "pctBruto": 9.13
  },
  "errores": [],
  "automatico": true,
