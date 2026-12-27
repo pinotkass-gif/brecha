@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generado": "2026-12-27T12:28:14.876Z",
+ "generado": "2026-12-27T19:28:31.058Z",
  "dia": "2026-12-27",
- "momento": "manana",
+ "momento": "tarde",
  "dolares": {
   "oficial": {
    "compra": 1605,
@@ -12,17 +12,17 @@
   "blue": {
    "compra": 1685,
    "venta": 1705,
-   "fecha": "2026-12-27T12:04:00.000Z"
+   "fecha": "2026-12-27T18:05:00.000Z"
   },
   "bolsa": {
    "compra": 1597,
    "venta": 1928.8,
-   "fecha": "2026-12-27T12:04:00.000Z"
+   "fecha": "2026-12-27T18:05:00.000Z"
   },
   "contadoconliqui": {
    "compra": 1748.8,
    "venta": 1751.3,
-   "fecha": "2026-12-27T12:04:00.000Z"
+   "fecha": "2026-12-27T18:05:00.000Z"
   },
   "mayorista": {
    "compra": 1620,
@@ -32,7 +32,7 @@
   "cripto": {
    "compra": 1744.32,
    "venta": 1749.86,
-   "fecha": "2026-12-27T12:04:00.000Z"
+   "fecha": "2026-12-27T18:05:00.000Z"
   },
   "tarjeta": {
    "compra": 2086.5,
@@ -44,39 +44,39 @@
   "mejor": {
    "id": "bybitp2p",
    "nombre": "Bybit P2P",
-   "precio": 1764.5
+   "precio": 1768.72
   },
   "top": [
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1764.5
+    "precio": 1768.72
    },
    {
     "id": "bingxp2p",
     "nombre": "BingX P2P",
-    "precio": 1762.1
+    "precio": 1765.63
    },
    {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1761.5
+    "precio": 1763.4
    },
    {
     "id": "binancep2p",
     "nombre": "Binance P2P",
-    "precio": 1760.32
+    "precio": 1763
    },
    {
     "id": "bitgetp2p",
     "nombre": "Bitget P2P",
-    "precio": 1758.01
+    "precio": 1761.31
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1760.32
+   "precio": 1763
   }
  },
  "brechas": [
@@ -215,9 +215,9 @@
  },
  "vuelta": {
   "oficial": 1655,
-  "mejorVenta": 1764.5,
+  "mejorVenta": 1768.72,
   "donde": "Bybit P2P",
-  "pctBruto": 6.62
+  "pctBruto": 6.87
  },
  "errores": [],
  "automatico": true,
