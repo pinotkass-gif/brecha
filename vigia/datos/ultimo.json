@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generado": "2026-12-29T12:28:20.279Z",
+ "generado": "2026-12-29T19:28:19.107Z",
  "dia": "2026-12-29",
- "momento": "manana",
+ "momento": "tarde",
  "dolares": {
   "oficial": {
    "compra": 1605,
@@ -12,17 +12,17 @@
   "blue": {
    "compra": 1700,
    "venta": 1720,
-   "fecha": "2026-12-29T12:03:00.000Z"
+   "fecha": "2026-12-29T19:01:00.000Z"
   },
   "bolsa": {
-   "compra": 1646.2,
-   "venta": 1652,
-   "fecha": "2026-12-29T12:03:00.000Z"
+   "compra": 1642.9,
+   "venta": 1646.1,
+   "fecha": "2026-12-29T19:01:00.000Z"
   },
   "contadoconliqui": {
-   "compra": 1742.4,
-   "venta": 1743.5,
-   "fecha": "2026-12-29T12:03:00.000Z"
+   "compra": 1737.3,
+   "venta": 1738.2,
+   "fecha": "2026-12-29T19:01:00.000Z"
   },
   "mayorista": {
    "compra": 1621,
@@ -30,9 +30,9 @@
    "fecha": "2026-12-28T18:17:00.000Z"
   },
   "cripto": {
-   "compra": 1744.39,
-   "venta": 1747.9,
-   "fecha": "2026-12-29T12:03:00.000Z"
+   "compra": 1736.96,
+   "venta": 1741.34,
+   "fecha": "2026-12-29T19:01:00.000Z"
   },
   "tarjeta": {
    "compra": 2086.5,
@@ -44,39 +44,39 @@
   "mejor": {
    "id": "bybitp2p",
    "nombre": "Bybit P2P",
-   "precio": 1756
+   "precio": 1749
   },
   "top": [
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1756
-   },
-   {
-    "id": "bingxp2p",
-    "nombre": "BingX P2P",
-    "precio": 1752.12
-   },
-   {
-    "id": "bitgetp2p",
-    "nombre": "Bitget P2P",
-    "precio": 1752.11
-   },
-   {
-    "id": "mexcp2p",
-    "nombre": "MEXC P2P",
-    "precio": 1748.5
+    "precio": 1749
    },
    {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1748.42
+    "precio": 1745.18
+   },
+   {
+    "id": "bingxp2p",
+    "nombre": "BingX P2P",
+    "precio": 1744.18
+   },
+   {
+    "id": "mexcp2p",
+    "nombre": "MEXC P2P",
+    "precio": 1744.15
+   },
+   {
+    "id": "bitgetp2p",
+    "nombre": "Bitget P2P",
+    "precio": 1743.72
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1748
+   "precio": 1740.06
   }
  },
  "brechas": [
@@ -92,28 +92,28 @@
   {
    "id": "mep",
    "nombre": "MEP",
-   "precio": 1652,
-   "pct": -0.18,
+   "precio": 1646.1,
+   "pct": -0.54,
    "pctSemana": 1.13,
-   "cambio": -1.31,
+   "cambio": -1.67,
    "nota": "venta del MEP contra venta del oficial"
   },
   {
    "id": "ccl",
    "nombre": "CCL",
-   "precio": 1743.5,
-   "pct": 5.35,
+   "precio": 1738.2,
+   "pct": 5.03,
    "pctSemana": 6.2,
-   "cambio": -0.85,
+   "cambio": -1.17,
    "nota": "venta del CCL contra venta del oficial"
   },
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1744.39,
-   "pct": 5.4,
+   "precio": 1736.96,
+   "pct": 4.95,
    "pctSemana": 5.89,
-   "cambio": -0.49,
+   "cambio": -0.94,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
@@ -175,7 +175,7 @@
    "id": "ccl",
    "titulo": "Brecha CCL",
    "nivel": "amarillo",
-   "texto": "El CCL está +5,35 % arriba del oficial (hace una semana +6,20 %).",
+   "texto": "El CCL está +5,03 % arriba del oficial (hace una semana +6,20 %).",
    "regla": "Brecha CCL (dólar para sacar afuera): menos de 3 % tranquilo, desde 8 % presión."
   },
   {
@@ -215,9 +215,9 @@
  },
  "vuelta": {
   "oficial": 1655,
-  "mejorVenta": 1756,
+  "mejorVenta": 1749,
   "donde": "Bybit P2P",
-  "pctBruto": 6.1
+  "pctBruto": 5.68
  },
  "errores": [],
  "automatico": true,
