@@ -1,119 +1,119 @@
 {
  "version": 1,
- "generado": "2026-12-30T12:28:17.894Z",
+ "generado": "2026-12-30T19:28:16.650Z",
  "dia": "2026-12-30",
- "momento": "manana",
+ "momento": "tarde",
  "dolares": {
   "oficial": {
    "compra": 1605,
    "venta": 1655,
-   "fecha": "2026-12-29T21:55:00.000Z"
+   "fecha": "2026-12-30T19:25:00.000Z"
   },
   "blue": {
-   "compra": 1700,
-   "venta": 1720,
-   "fecha": "2026-12-30T12:01:00.000Z"
+   "compra": 1695,
+   "venta": 1715,
+   "fecha": "2026-12-30T19:22:00.000Z"
   },
   "bolsa": {
-   "compra": 1630.5,
-   "venta": 1652.7,
-   "fecha": "2026-12-30T12:01:00.000Z"
+   "compra": 1657,
+   "venta": 1658.7,
+   "fecha": "2026-12-30T19:22:00.000Z"
   },
   "contadoconliqui": {
-   "compra": 1735,
-   "venta": 1741.1,
-   "fecha": "2026-12-30T12:01:00.000Z"
+   "compra": 1746,
+   "venta": 1746.5,
+   "fecha": "2026-12-30T19:22:00.000Z"
   },
   "mayorista": {
    "compra": 1621,
    "venta": 1630,
-   "fecha": "2026-12-28T18:17:00.000Z"
+   "fecha": "2026-12-30T18:43:00.000Z"
   },
   "cripto": {
-   "compra": 1743.9,
-   "venta": 1753.08,
-   "fecha": "2026-12-30T12:01:00.000Z"
+   "compra": 1747.91,
+   "venta": 1753.1,
+   "fecha": "2026-12-30T19:22:00.000Z"
   },
   "tarjeta": {
    "compra": 2086.5,
    "venta": 2151.5,
-   "fecha": "2026-12-29T21:55:00.000Z"
+   "fecha": "2026-12-30T19:25:00.000Z"
   }
  },
  "p2p": {
   "mejor": {
    "id": "bybitp2p",
    "nombre": "Bybit P2P",
-   "precio": 1762
+   "precio": 1750
   },
   "top": [
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1762
+    "precio": 1750
    },
    {
     "id": "binancep2p",
     "nombre": "Binance P2P",
-    "precio": 1746
-   },
-   {
-    "id": "bingxp2p",
-    "nombre": "BingX P2P",
-    "precio": 1744.01
+    "precio": 1746.5
    },
    {
     "id": "okexp2p",
     "nombre": "OKX P2P",
-    "precio": 1744
+    "precio": 1744.88
    },
    {
     "id": "bitgetp2p",
     "nombre": "Bitget P2P",
-    "precio": 1743.73
+    "precio": 1743.71
+   },
+   {
+    "id": "bingxp2p",
+    "nombre": "BingX P2P",
+    "precio": 1743.53
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1746
+   "precio": 1746.5
   }
  },
  "brechas": [
   {
    "id": "blue",
    "nombre": "Blue",
-   "precio": 1720,
-   "pct": 3.93,
+   "precio": 1715,
+   "pct": 3.63,
    "pctSemana": 3.02,
-   "cambio": 0.91,
+   "cambio": 0.61,
    "nota": "venta del blue contra venta del oficial"
   },
   {
    "id": "mep",
    "nombre": "MEP",
-   "precio": 1652.7,
-   "pct": -0.14,
+   "precio": 1658.7,
+   "pct": 0.22,
    "pctSemana": 0.49,
-   "cambio": -0.63,
+   "cambio": -0.27,
    "nota": "venta del MEP contra venta del oficial"
   },
   {
    "id": "ccl",
    "nombre": "CCL",
-   "precio": 1741.1,
-   "pct": 5.2,
+   "precio": 1746.5,
+   "pct": 5.53,
    "pctSemana": 5.82,
-   "cambio": -0.62,
+   "cambio": -0.29,
    "nota": "venta del CCL contra venta del oficial"
   },
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1743.9,
-   "pct": 5.37,
+   "precio": 1747.91,
+   "pct": 5.61,
    "pctSemana": 5.51,
-   "cambio": -0.14,
+   "cambio": 0.1,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
@@ -168,14 +168,14 @@
    "id": "blue",
    "titulo": "Brecha blue",
    "nivel": "rojo",
-   "texto": "El blue está +3,93 % arriba del oficial (hace una semana +3,02 %).",
+   "texto": "El blue está +3,63 % arriba del oficial (hace una semana +3,02 %).",
    "regla": "Brecha blue: menos de 1,5 % tranquilo, desde 3 % presión."
   },
   {
    "id": "ccl",
    "titulo": "Brecha CCL",
    "nivel": "amarillo",
-   "texto": "El CCL está +5,20 % arriba del oficial (hace una semana +5,82 %).",
+   "texto": "El CCL está +5,53 % arriba del oficial (hace una semana +5,82 %).",
    "regla": "Brecha CCL (dólar para sacar afuera): menos de 3 % tranquilo, desde 8 % presión."
   },
   {
@@ -215,9 +215,9 @@
  },
  "vuelta": {
   "oficial": 1655,
-  "mejorVenta": 1762,
+  "mejorVenta": 1750,
   "donde": "Bybit P2P",
-  "pctBruto": 6.47
+  "pctBruto": 5.74
  },
  "errores": [],
  "automatico": true,
