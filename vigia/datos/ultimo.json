@@ -1,28 +1,28 @@
 {
  "version": 1,
- "generado": "2026-12-31T12:28:18.659Z",
+ "generado": "2026-12-31T19:28:15.584Z",
  "dia": "2026-12-31",
- "momento": "manana",
+ "momento": "tarde",
  "dolares": {
   "oficial": {
    "compra": 1605,
    "venta": 1655,
-   "fecha": "2026-12-30T21:55:00.000Z"
+   "fecha": "2026-12-30T19:05:00.000Z"
   },
   "blue": {
    "compra": 1695,
    "venta": 1715,
-   "fecha": "2026-12-31T12:02:00.000Z"
+   "fecha": "2026-12-31T19:06:00.000Z"
   },
   "bolsa": {
    "compra": 1641.4,
    "venta": 1667.5,
-   "fecha": "2026-12-31T12:02:00.000Z"
+   "fecha": "2026-12-31T19:06:00.000Z"
   },
   "contadoconliqui": {
    "compra": 1742.2,
    "venta": 1750.6,
-   "fecha": "2026-12-31T12:02:00.000Z"
+   "fecha": "2026-12-31T19:06:00.000Z"
   },
   "mayorista": {
    "compra": 1621,
@@ -30,14 +30,14 @@
    "fecha": "2026-12-30T20:16:00.000Z"
   },
   "cripto": {
-   "compra": 1760.32,
-   "venta": 1763.99,
-   "fecha": "2026-12-31T12:02:00.000Z"
+   "compra": 1749.75,
+   "venta": 1763,
+   "fecha": "2026-12-31T19:06:00.000Z"
   },
   "tarjeta": {
    "compra": 2086.5,
    "venta": 2151.5,
-   "fecha": "2026-12-30T21:55:00.000Z"
+   "fecha": "2026-12-30T19:05:00.000Z"
   }
  },
  "p2p": {
@@ -55,28 +55,28 @@
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1756
+    "precio": 1770
    },
    {
     "id": "binancep2p",
     "nombre": "Binance P2P",
-    "precio": 1751.66
+    "precio": 1756.93
    },
    {
     "id": "bingxp2p",
     "nombre": "BingX P2P",
-    "precio": 1750.15
+    "precio": 1756.04
    },
    {
     "id": "bitgetp2p",
     "nombre": "Bitget P2P",
-    "precio": 1750.13
+    "precio": 1753.61
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1751.66
+   "precio": 1756.93
   }
  },
  "brechas": [
@@ -110,10 +110,10 @@
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1760.32,
-   "pct": 6.36,
+   "precio": 1749.75,
+   "pct": 5.73,
    "pctSemana": 5.4,
-   "cambio": 0.96,
+   "cambio": 0.33,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
