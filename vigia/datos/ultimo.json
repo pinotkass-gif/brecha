@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generado": "2027-01-01T19:28:12.267Z",
- "dia": "2027-01-01",
- "momento": "tarde",
+ "generado": "2027-01-02T12:28:28.501Z",
+ "dia": "2027-01-02",
+ "momento": "manana",
  "dolares": {
   "oficial": {
    "compra": 1605,
@@ -12,17 +12,17 @@
   "blue": {
    "compra": 1695,
    "venta": 1715,
-   "fecha": "2027-01-01T19:02:00.000Z"
+   "fecha": "2027-01-02T12:02:00.000Z"
   },
   "bolsa": {
    "compra": 1641.4,
    "venta": 1667.5,
-   "fecha": "2027-01-01T19:02:00.000Z"
+   "fecha": "2027-01-02T12:02:00.000Z"
   },
   "contadoconliqui": {
    "compra": 1742.2,
    "venta": 1750.6,
-   "fecha": "2027-01-01T19:02:00.000Z"
+   "fecha": "2027-01-02T12:02:00.000Z"
   },
   "mayorista": {
    "compra": 1621,
@@ -30,9 +30,9 @@
    "fecha": "2026-12-30T20:16:00.000Z"
   },
   "cripto": {
-   "compra": 1750.95,
-   "venta": 1764.85,
-   "fecha": "2027-01-01T19:02:00.000Z"
+   "compra": 1768.32,
+   "venta": 1772.03,
+   "fecha": "2027-01-02T12:02:00.000Z"
   },
   "tarjeta": {
    "compra": 2086.5,
@@ -55,28 +55,28 @@
    {
     "id": "bybitp2p",
     "nombre": "Bybit P2P",
-    "precio": 1766
+    "precio": 1769.72
    },
    {
     "id": "bingxp2p",
     "nombre": "BingX P2P",
-    "precio": 1761.01
-   },
-   {
-    "id": "binancep2p",
-    "nombre": "Binance P2P",
-    "precio": 1760.01
+    "precio": 1761
    },
    {
     "id": "bitgetp2p",
     "nombre": "Bitget P2P",
-    "precio": 1759.11
+    "precio": 1760.01
+   },
+   {
+    "id": "binancep2p",
+    "nombre": "Binance P2P",
+    "precio": 1757
    }
   ],
   "binance": {
    "id": "binancep2p",
    "nombre": "Binance P2P",
-   "precio": 1760.01
+   "precio": 1757
   }
  },
  "brechas": [
@@ -110,10 +110,10 @@
   {
    "id": "vuelta",
    "nombre": "Tu vuelta (oficial → cripto)",
-   "precio": 1750.95,
-   "pct": 5.8,
+   "precio": 1768.32,
+   "pct": 6.85,
    "pctSemana": 5.4,
-   "cambio": 0.4,
+   "cambio": 1.45,
    "nota": "lo que te pagan por el dólar cripto contra lo que pagás el oficial"
   }
  ],
@@ -153,10 +153,10 @@
  },
  "riesgo": {
   "valor": 801,
-  "fecha": "2026-12-31",
+  "fecha": "2027-01-01",
   "semana": 791,
   "cambioSemana": 10,
-  "max30": 996
+  "max30": 984
  },
  "inflacion": {
   "mes": "2026-11",
@@ -182,7 +182,7 @@
    "id": "riesgo",
    "titulo": "Riesgo país",
    "nivel": "amarillo",
-   "texto": "801 puntos (hace una semana 791); el máximo del último mes fue 996.",
+   "texto": "801 puntos (hace una semana 791); el máximo del último mes fue 984.",
    "regla": "Riesgo país: menos de 800 tranquilo, desde 1.000 presión; si sube más de 10 % en una semana, al menos amarillo."
   },
   {
@@ -224,13 +224,6 @@
  "lectura": null,
  "lecturaError": "pedile a Claude «reporte diario» en el chat",
  "agenda": [
-  {
-   "fecha": "2027-01-01",
-   "evento": "Feriado: Año nuevo",
-   "porque": "Los bancos no abren: no se puede comprar dólar oficial ese día (el cripto y el P2P sí operan).",
-   "tipo": "feriado",
-   "fuente": null
-  },
   {
    "fecha": "2027-01-09",
    "evento": "Pago de bonos Bonares y Globales (capital e intereses)",
